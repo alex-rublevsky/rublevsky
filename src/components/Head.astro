@@ -1,0 +1,78 @@
+---
+import "@/styles/global.css";
+import { Font } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import { SITE_TITLE, BASE_IMAGE_URL } from "@/constants";
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+}
+
+// TODO: update
+const DEFAULT_OG_IMAGE = `${BASE_IMAGE_URL}images/og-image.jpg`;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+
+const {
+  title = SITE_TITLE,
+  description,
+  image = DEFAULT_OG_IMAGE,
+} = Astro.props;
+---
+
+{/* Global Metadata */}
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<link rel="icon" href="/favicon.svg" sizes="any" type="image/svg+xml" />
+<link rel="icon" href="/favicon.ico" />
+<link rel="shortcut icon" href="/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-title" content="Rublevsky" />
+<link rel="manifest" href="/site.webmanifest" />
+<link rel="sitemap" href="/sitemap-index.xml" />
+<link
+  rel="alternate"
+  type="application/rss+xml"
+  title={SITE_TITLE}
+  href={new URL("rss.xml", Astro.site)}
+/>
+<meta name="generator" content={Astro.generator} />
+
+<Font cssVariable="--font-overused-grotesk" preload />
+
+{/* Canonical URL */}
+<link rel="canonical" href={canonicalURL} />
+
+{/* Primary Meta Tags */}
+<title>{title}</title>
+<script
+  type="application/ld+json"
+  set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: SITE_TITLE,
+    url: Astro.site,
+  })}
+/>
+<meta name="title" content={title} />
+<meta name="description" content={description} />
+
+{/* Open Graph */}
+<meta property="og:title" content={title} />
+<meta property="og:type" content="website" />
+<meta property="og:url" content={canonicalURL} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={image} />
+<meta property="og:image:alt" content={title} />
+<meta property="og:site_name" content={SITE_TITLE} />
+<meta property="og:locale" content="ru_RU" />
+
+{/* Twitter */}
+<meta property="twitter:card" content="summary_large_image" />
+<meta property="twitter:url" content={canonicalURL} />
+<meta property="twitter:title" content={title} />
+<meta property="twitter:description" content={description} />
+<meta property="twitter:image" content={image} />

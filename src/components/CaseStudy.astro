@@ -1,0 +1,53 @@
+---
+import { BASE_IMAGE_URL } from "@/constants";
+import { Image } from "astro:assets";
+
+interface Props {
+  name: string;
+  description: string;
+  img: string;
+  href: string;
+}
+
+const { name, description, img, href } = Astro.props as Props;
+---
+
+<article>
+  <a href={href}>
+    <h3>{name}</h3>
+    <p>{description}</p>
+    <Image
+      width={1200}
+      height={675}
+      src={BASE_IMAGE_URL + img}
+      alt={`Превью проекта ${name}`}
+      class="skeleton"
+      onload="this.classList.remove('skeleton')"
+    />
+  </a>
+</article>
+
+<style>
+  article {
+    &:hover {
+      opacity: 0.75;
+    }
+    & a {
+      width: 100%;
+      color: var(--foreground-muted);
+      & h3 {
+        font-size: var(--text-md);
+        color: var(--accent);
+        padding-bottom: 0;
+      }
+      &:hover {
+        text-decoration: none;
+      }
+    }
+
+    & img {
+      width: 100%;
+      height: auto;
+    }
+  }
+</style>

@@ -1,0 +1,68 @@
+---
+import { SITE_TITLE, SITE_DESCRIPTION } from "@/constants";
+import Head from "@/components/Head.astro";
+import NavBar from "@/components/NavBar.astro";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = SITE_TITLE, description = SITE_DESCRIPTION } =
+  Astro.props as Props;
+---
+
+<!doctype html>
+<html lang="ru">
+  <head>
+    <Head title={title} description={description} />
+  </head>
+  <body>
+    <div class="overlay" />
+    <NavBar />
+    <slot />
+  </body>
+</html>
+
+<style>
+  .overlay {
+    position: fixed;
+    width: 100vw;
+    height: 100dvh;
+    z-index: -1;
+    --dot-bg: var(--background);
+    --dot-color: var(--foreground);
+    --dot-size: 1.5px;
+    --dot-space: 44px;
+    background:
+      linear-gradient(
+          90deg,
+          var(--dot-bg) calc(var(--dot-space) - var(--dot-size)),
+          transparent 1%
+        )
+        center / var(--dot-space) var(--dot-space),
+      linear-gradient(
+          var(--dot-bg) calc(var(--dot-space) - var(--dot-size)),
+          transparent 1%
+        )
+        center / var(--dot-space) var(--dot-space),
+      var(--dot-color);
+  }
+</style>
+
+<script>
+  document.addEventListener(
+    "error",
+    (event) => {
+      const image = event.target;
+
+      if (!(image instanceof HTMLImageElement)) return;
+      if (image.dataset.fallbackApplied) return;
+
+      image.dataset.fallbackApplied = "true";
+      image.src = "/broken-image.svg";
+      image.alt = "Сломанная картинка";
+    },
+    true,
+  );
+</script>
