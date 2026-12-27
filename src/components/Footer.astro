@@ -1,0 +1,35 @@
+<footer>
+  <div class="corner-frame">
+    <h2>
+      Связь 🤙🏻 <a href="https://t.me/alexrublevsky">Телеграм</a>
+    </h2>
+  </div>
+</footer>
+
+<style>
+  footer {
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    & .corner-frame {
+      --s: 60px; /* the size on the corner */
+      --t: 2.5px; /* the thickness of the border */
+      --g: 80px; /* the gap between the border and image */
+
+      padding: calc(var(--g) + var(--t));
+      outline: var(--t) solid var(--foreground); /* the color here */
+      outline-offset: calc(-1 * var(--t));
+      mask:
+        conic-gradient(at var(--s) var(--s), #0000 75%, #000 0) 0 0 /
+          calc(100% - var(--s)) calc(100% - var(--s)),
+        conic-gradient(#000 0 0) content-box;
+      transition: 0.3s cubic-bezier(0.19, 1, 0.22, 1);
+      &:hover {
+        outline-offset: calc(-0.2 * var(--g));
+      }
+    }
+    & a {
+      font-size: var(--text-lg);
+    }
+  }
+</style>

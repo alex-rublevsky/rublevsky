@@ -1,0 +1,55 @@
+---
+import CaseStudy from "./CaseStudy.astro";
+
+const caseStudies = [
+  {
+    name: "BeautyFloor",
+    description: "Магазин напольных покрытий с выручкой 1,000,000₽",
+    img: "web/bfloor.png",
+    href: "/beautyfloor/",
+  },
+  {
+    name: "BeautyFloor",
+    description: "Магазин напольных покрытий с выручкой 1,000,000₽",
+    img: "web/bfloor.png",
+    href: "/beautyfloor/",
+  },
+  {
+    name: "BeautyFloor",
+    description: "Магазин напольных покрытий с выручкой 1,000,000₽",
+    img: "web/bfloor.png",
+    href: "/beautyfloor/",
+  },
+  {
+    name: "BeautyFloor",
+    description: "Магазин напольных покрытий с выручкой 1,000,000₽",
+    img: "web/bfloor.png",
+    href: "/beautyfloor/",
+  },
+  {
+    name: "BeautyFloor",
+    description: "Магазин напольных покрытий с выручкой 1,000,000₽",
+    img: "web/bfloor.png",
+    href: "/beautyfloor/",
+  },
+];
+---
+
+<section>
+  {caseStudies.map((item) => (
+    <CaseStudy
+      name={item.name}
+      description={item.description}
+      img={item.img}
+      href={item.href}
+    />
+  ))}
+</section>
+
+<style>
+  section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-3xs);
+  }
+</style>

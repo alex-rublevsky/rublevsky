@@ -1,0 +1,49 @@
+<section>
+  <h1>Разработка сайтов, дизайн</h1>
+  <div class="info">
+    <div>
+      <h4>Веб Услуги</h4>
+      <hr />
+      <ul>
+        <li>UX/UI Дизайн</li>
+        <li>E-Commerce</li>
+        <li>Фронтенд Разработка</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Дизайн Услуги</h4>
+      <hr />
+      <ul>
+        <li>Фото-манипуляции</li>
+        <li>Фронтенд Разработка</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  section {
+    display: grid;
+    height: 100dvh;
+    padding-block: 0;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    & h1 {
+      margin-top: var(--space-2xl);
+      grid-row: 1;
+      grid-column: 1 / -1;
+    }
+    & .info {
+      grid-column: 2;
+      grid-row: 2;
+      align-self: end;
+    }
+    & h4 {
+      font-size: var(--text-base);
+      padding-bottom: 0;
+    }
+    & hr {
+      border-top: 1.5px solid var(--foreground);
+    }
+  }
+</style>
