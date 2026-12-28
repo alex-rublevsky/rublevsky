@@ -37,7 +37,7 @@ const { name, description, img, href } = Astro.props as Props;
       color: var(--foreground-muted);
       & h3 {
         font-size: var(--text-md);
-        color: var(--accent);
+        color: var(--primary);
         padding-bottom: 0;
       }
       &:hover {
@@ -46,8 +46,7 @@ const { name, description, img, href } = Astro.props as Props;
     }
 
     & img {
-      width: 100%;
-      height: auto;
+      aspect-ratio: 1200/675;
     }
   }
 </style>

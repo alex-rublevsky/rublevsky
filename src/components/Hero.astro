@@ -1,6 +1,6 @@
 <section>
   <h1>Разработка сайтов, дизайн</h1>
-  <div class="info">
+  <div>
     <div>
       <h4>Веб Услуги</h4>
       <hr />
@@ -28,21 +28,26 @@
     padding-block: 0;
     grid-template-columns: 1fr 1fr;
     grid-template-rows: 1fr 1fr;
-    & h1 {
+
+    h1 {
       margin-top: var(--space-2xl);
       grid-row: 1;
       grid-column: 1 / -1;
     }
-    & .info {
+
+    div:last-child {
       grid-column: 2;
       grid-row: 2;
       align-self: end;
+      margin-bottom: var(--space-xs);
     }
-    & h4 {
+
+    h4 {
       font-size: var(--text-base);
       padding-bottom: 0;
     }
-    & hr {
+
+    hr {
       border-top: 1.5px solid var(--foreground);
     }
   }
