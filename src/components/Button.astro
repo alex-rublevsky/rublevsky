@@ -1,0 +1,155 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type Variant = "primary" | "secondary";
+
+type Size = "sm" | "default" | "lg";
+
+type SharedProps = {
+  variant?: Variant;
+  size?: Size;
+  href?: string;
+  name?: string;
+  title?: string;
+  type?: HTMLAttributes<"button">["type"];
+};
+
+type Props =
+  | (HTMLAttributes<"button"> & SharedProps)
+  | (HTMLAttributes<"a"> & SharedProps);
+
+const {
+  variant,
+  size,
+  href,
+  type,
+  name,
+  title,
+  class: className,
+  ...rest
+} = Astro.props;
+
+const resolvedVariant = variant ?? "primary";
+
+const variantClasses: Record<Variant, string> = {
+  primary: "primary",
+  secondary: "secondary",
+};
+
+const sizeClasses: Record<Size, string> = {
+  sm: "sm",
+  default: "default",
+  lg: "lg",
+};
+
+const variantClass = variantClasses[resolvedVariant];
+const sizeClass = sizeClasses[size ?? "default"];
+const composedClass = `${variantClass ? ` ${variantClass}` : ""}${sizeClass ? ` ${sizeClass}` : ""}${className ? ` ${className}` : ""}`;
+---
+
+{href ? (
+  <a href={href} class={composedClass} {...rest}>
+    <span class="contentWrapper">
+      <slot />
+    </span>
+  </a>
+) : (
+  <button type={type ?? "button"} class={composedClass} {...rest}>
+    <span class="contentWrapper">
+      <slot />
+    </span>
+  </button>
+)}
+
+<style>
+  a,
+  button {
+    white-space: nowrap;
+    user-select: none;
+
+    /*& .contentWrapper {
+      &:has(svg) {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--spacing-3xs);
+        line-height: 0;
+      }
+      }*/
+  }
+
+  a {
+    color: var(--foreground);
+    text-decoration: none;
+  }
+
+  button:disabled,
+  button[aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  .sm {
+    padding-top: 0.85em;
+    padding-bottom: 0.9em;
+    padding-inline: 0.95em;
+    font-size: var(--text-sm);
+    /*& svg {
+      width: 1rem;
+      height: auto;
+    }*/
+  }
+
+  .default {
+    padding-top: 0.7em;
+    padding-bottom: 0.85em;
+    padding-inline: 0.88em;
+  }
+
+  .lg {
+    padding-top: 0.85em;
+    padding-bottom: 0.9em;
+    padding-inline: 1.1em;
+    font-size: var(--text-md);
+    font-weight: normal;
+    /*& svg {
+      width: 1.5rem;
+      height: auto;
+    }*/
+  }
+
+  .primary {
+    background-color: var(--primary);
+    color: var(--background);
+    border: var(--border-width) solid var(--primary);
+    &:hover {
+      color: var(--primary);
+      background-color: color-mix(in oklch, var(--background) 70%, transparent);
+      backdrop-filter: blur(4px);
+    }
+    &:disabled {
+      backdrop-filter: blur(4px);
+      background-color: color-mix(in oklch, var(--background) 70%, transparent);
+      color: color-mix(in oklch, var(--primary) 70%, transparent);
+      border-color: color-mix(in oklch, var(--primary) 70%, transparent);
+      &:hover {
+        color: color-mix(in oklch, var(--primary) 70%, transparent);
+      }
+    }
+  }
+
+  .secondary {
+    color: var(--primary);
+    background-color: color-mix(in oklch, var(--background) 70%, transparent);
+    border: var(--border-width) solid var(--primary);
+    &:hover {
+      color: var(--background);
+      background-color: var(--primary);
+    }
+    &:disabled {
+      opacity: 50%;
+      &:hover {
+        background-color: var(--background);
+        color: var(--primary);
+      }
+    }
+  }
+</style>
