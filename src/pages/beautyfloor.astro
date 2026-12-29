@@ -1,26 +1,120 @@
 ---
+import OtherProjects from "@/components/OtherProjects.astro";
+import Button from "@/components/Button.astro";
 import Layout from "@/layouts/Layout.astro";
+import { Image } from "astro:assets";
+import { BASE_IMAGE_URL } from "@/constants";
+const project = {
+  name: "BeautyFloor",
+  description: "Магазин напольных покрытий с выручкой 1,000,000₽",
+  img: "web/bfloor.png",
+  href: "/beautyfloor/",
+  websiteUrl: "https://bfloor.ru",
+};
 ---
 
 <Layout>
   <main>
     <section>
       <h2>BeautyFloor</h2>
-
-      <ul>
-        <li>Произвёл реновацию сайта переписав его на фреймворке Astro</li>
-        <li>Съёмка, дизайн и написание контента</li>
-      </ul>
       <div>
-        <h3>Стек:</h3>
-        <ul>
-          <li>Astro JS</li>
-          <li>Typescript</li>
-          <li>Timeweb Cloud</li>
-          <li>Drizzle</li>
-          <li>Turso</li>
-        </ul>
+        <Image
+          width={1200}
+          height={675}
+          src={BASE_IMAGE_URL + project.img}
+          alt={`Превью проекта ${project.name}`}
+          class="skeleton"
+          onload="this.classList.remove('skeleton')"
+        />
+        <div>
+          <div>
+            <h3>Заметки</h3>
+            <ul>
+              <li>
+                Произвёл реновацию сайта переписав его на фреймворке Astro
+              </li>
+              <li>Съёмка, дизайн и написание контента</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Стек:</h3>
+            <ul>
+              <li>Astro JS</li>
+              <li>Typescript</li>
+              <li>Timeweb Cloud</li>
+              <li>Drizzle</li>
+              <li>Turso</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Живая ссылка</h3>
+            <a href={project.websiteUrl}>bfloor.ru</a>
+          </div>
+          <div>
+            <h3>Таймлайн</h3>
+            <p>Обновлялось в Январе 2027</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div>
+          <p>Роман Галавура</p>
+          <p>Директор</p>
+        </div>
+        <blockquote>
+          <p>
+            "I’m very thoroughly impressed… you’ve understood the brand from a
+            perspective that sometimes feels like it’s like an internal
+            dialogue… I think it captured our minimalism but made it feel very
+            premium."
+          </p>
+        </blockquote>
+        <div>
+          <p>Хотите сайт?</p>
+          <Button>Вперёд</Button>
+          <Button variant="secondary">Вперёд</Button>
+        </div>
       </div>
     </section>
+    <OtherProjects />
   </main>
 </Layout>
+
+<style>
+  section {
+    & > div:first-of-type {
+      display: grid;
+      gap: var(--space-md);
+      @media (width >= 1024px) {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    div:has(blockquote) {
+      margin-top: var(--space-2xl);
+      display: grid;
+      gap: var(--space-md);
+
+      div {
+        &:first-child {
+          display: inline-flex;
+          gap: var(--space-md);
+        }
+        &:last-child {
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: space-between;
+          gap: var(--space-sm);
+          p {
+            white-space: nowrap;
+          }
+        }
+      }
+
+      blockquote p {
+        font-size: var(--text-2xl);
+        line-height: 1.16;
+      }
+    }
+  }
+</style>

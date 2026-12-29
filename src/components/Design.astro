@@ -1,0 +1,28 @@
+---
+import { BASE_IMAGE_URL } from "@/constants";
+import { posters } from "@/posterData";
+import { Image } from "astro:assets";
+---
+
+<section>
+  {posters.map((item) => (
+    <figure>
+      <Image
+        src={BASE_IMAGE_URL + item.images[0]}
+        alt={item.description["ru"]}
+
+        width={1200}
+        height={1200}
+      />
+      <figcaption>{item.description["ru"]}</figcaption>
+    </figure>
+  ))}
+</section>
+
+<style>
+  section {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: var(--space-md);
+  }
+</style>
