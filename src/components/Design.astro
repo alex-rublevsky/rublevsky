@@ -32,10 +32,7 @@ const items = [
         <Icon name="plus" title="Открыть" />
         {item.images.length > 1 && (
           <span class="hover-zones" aria-hidden="true">
-            {(item.images.length === 2
-              ? [1]
-              : item.images.map((_, i) => i)
-            ).map((index) => (
+            {item.images.map((_, index) => (
               <span data-index={index} />
             ))}
           </span>
