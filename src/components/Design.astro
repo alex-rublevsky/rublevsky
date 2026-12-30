@@ -1,16 +1,25 @@
 ---
 import { BASE_IMAGE_URL } from "@/constants";
 import { posters } from "@/posterData";
+import { brandingItems } from "@/brandingData";
 import { Icon } from "astro-icon/components";
 import { Image } from "astro:assets";
+
+const items = [
+  ...posters.map((item) => ({
+    images: item.images,
+    description: item.description.ru,
+  })),
+  ...brandingItems,
+].filter((item) => item.images.length > 0);
 ---
 
 <section class="cards">
-  {posters.map((item) => (
+  {items.map((item) => (
     <figure class="card">
       <Image
         src={BASE_IMAGE_URL + item.images[0]}
-        alt={item.description["ru"]}
+        alt={item.description ?? ""}
 
         width={1200}
         height={1200}
@@ -19,7 +28,7 @@ import { Image } from "astro:assets";
         <Icon name="plus" title="Открыть" />
       </button>
       <!-- TODO: animate in the caption on dialog reveal -->
-      <figcaption>{item.description["ru"]}</figcaption>
+      {item.description && <figcaption>{item.description}</figcaption>}
     </figure>
   ))}
 </section>
