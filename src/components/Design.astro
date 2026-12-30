@@ -17,7 +17,7 @@ const items = [
 <section class="cards">
   {items.map((item) => (
     <figure class="card">
-      <div class="preview">
+      <div class="main-image">
         {item.images.map((src, index) => (
           <Image
             src={BASE_IMAGE_URL + src}
@@ -92,7 +92,7 @@ const items = [
       visibility: hidden;
     }
 
-    .preview {
+    .main-image {
       grid-column: 1;
       grid-row: 1;
       position: relative;
@@ -240,7 +240,7 @@ const items = [
         }
       }
 
-      .preview img {
+      .main-image img {
         width: auto;
         max-width: 100%;
         justify-self: center;
@@ -322,7 +322,7 @@ const items = [
     /*TODO: when coming back from dialog the image count should be revealed back in place smoothly*/
     .card > button::after,
     .hover-zones,
-    .card .preview .image-count {
+    .card .main-image .image-count {
       display: none;
     }
 
@@ -390,7 +390,7 @@ const items = [
   };
 
   const fillPreviews = (card: HTMLElement) => {
-    const images = card.querySelectorAll<HTMLImageElement>(".preview img");
+    const images = card.querySelectorAll<HTMLImageElement>(".main-image img");
     previews.replaceChildren();
     previews.hidden = images.length < 2;
     if (previews.hidden) return;
@@ -425,14 +425,14 @@ const items = [
     card.dataset.opening = "true";
 
     const img = card.querySelector(
-      ".preview img:not([hidden])",
+      ".main-image img:not([hidden])",
     ) as HTMLImageElement;
     const btn = card.querySelector(":scope > button") as HTMLButtonElement;
 
     // Clone the card and swap the button for a close button
     const clone = card.cloneNode(true) as HTMLElement;
     const cloneImg = clone.querySelector(
-      ".preview img:not([hidden])",
+      ".main-image img:not([hidden])",
     ) as HTMLImageElement;
     const cloneBtn = clone.querySelector(
       ":scope > button",
@@ -464,17 +464,17 @@ const items = [
     closing = true;
     const clone = dialog.querySelector(".card") as HTMLElement;
     const cloneImg = clone.querySelector(
-      ".preview img:not([hidden])",
+      ".main-image img:not([hidden])",
     ) as HTMLImageElement;
     const cloneBtn = clone.querySelector(
       ":scope > button",
     ) as HTMLButtonElement;
-    const index = Array.from(clone.querySelectorAll(".preview img")).indexOf(
+    const index = Array.from(clone.querySelectorAll(".main-image img")).indexOf(
       cloneImg,
     );
     if (sourceCard) showImage(sourceCard, index);
     const img = sourceCard?.querySelector(
-      ".preview img:not([hidden])",
+      ".main-image img:not([hidden])",
     ) as HTMLImageElement;
     const btn = sourceCard?.querySelector(
       ":scope > button",
@@ -500,7 +500,7 @@ const items = [
   };
 
   const showImage = (card: Element, index: number) => {
-    const images = card.querySelectorAll<HTMLImageElement>(".preview img");
+    const images = card.querySelectorAll<HTMLImageElement>(".main-image img");
     const next = images[index];
 
     if (!next || !next.hidden) return;
