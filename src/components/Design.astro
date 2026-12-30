@@ -1,12 +1,13 @@
 ---
 import { BASE_IMAGE_URL } from "@/constants";
 import { posters } from "@/posterData";
+import { Icon } from "astro-icon/components";
 import { Image } from "astro:assets";
 ---
 
-<section>
+<section class="cards">
   {posters.map((item) => (
-    <figure>
+    <figure class="card">
       <Image
         src={BASE_IMAGE_URL + item.images[0]}
         alt={item.description["ru"]}
@@ -14,15 +15,210 @@ import { Image } from "astro:assets";
         width={1200}
         height={1200}
       />
+      <button aria-label="Expand image">
+        <Icon name="plus" title="Открыть" />
+      </button>
+      <!-- TODO: animate in the caption on dialog reveal -->
       <figcaption>{item.description["ru"]}</figcaption>
     </figure>
   ))}
 </section>
+<dialog closedby="any"></dialog>
 
 <style>
   section {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr 1fr;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
     gap: var(--space-md);
+    @media (max-width: 600px) {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-xs);
+    }
+  }
+
+  .card {
+    display: grid;
+    will-change: transform;
+    position: relative;
+
+    &[aria-expanded="true"] {
+      visibility: hidden;
+    }
+
+    img {
+      grid-column: 1;
+      grid-row: 1;
+      background: var(--background);
+      border-radius: 0.1rem;
+    }
+
+    button {
+      justify-self: end;
+      grid-column: 1;
+      grid-row: 1;
+      width: 1.7rem;
+      height: 1.7rem;
+      margin: 0.5rem;
+      color: var(--foreground);
+      background-color: alpha(from var(--background) / 70%);
+      display: grid;
+      place-items: center;
+      svg[data-icon="plus"] {
+        width: 0.7rem;
+        height: 0.7rem;
+      }
+      border-radius: 20rem;
+      corner-shape: round;
+      transition:
+        background-color 0.1s,
+        rotate 0.6s;
+
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+      }
+
+      &:hover,
+      &:focus-visible {
+        background-color: var(--background);
+      }
+
+      &:active {
+        transform: none;
+      }
+
+      &.close {
+        rotate: 45deg;
+      }
+    }
+  }
+
+  dialog {
+    border: none;
+    background: none;
+    margin: auto;
+    width: 100%;
+    /*TODO: fix the card within the dialog getting a scrollbar on smaller height browser window*/
+    max-width: min(30rem, (100% - 1rem));
+    max-height: calc(100svh - 1rem);
+
+    &::backdrop {
+      background: alpha(from var(--background) / 50%);
+      backdrop-filter: blur(5px);
+      cursor: pointer;
+    }
+  }
+
+  :global(::view-transition-group(card)),
+  :global(::view-transition-group(card-button)) {
+    animation-duration: 0.6s;
+    animation-timing-function: linear(
+      0,
+      0.006,
+      0.025 2.8%,
+      0.101 6.1%,
+      0.539 18.9%,
+      0.721 25.3%,
+      0.849 31.5%,
+      0.937 38.1%,
+      0.968 41.8%,
+      0.991 45.7%,
+      1.006 50.1%,
+      1.015 55%,
+      1.017 63.9%,
+      1.001
+    );
   }
 </style>
+
+<script>
+  const dialog = document.querySelector("dialog") as HTMLDialogElement;
+  const prefersReducedMotion = matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+  let sourceCard: HTMLElement | null = null;
+
+  // Fallback for browsers without View Transitions
+  const transition = (callback: ViewTransitionUpdateCallback) => {
+    if (!document.startViewTransition) {
+      callback();
+      return { finished: Promise.resolve() };
+    }
+    return document.startViewTransition(callback);
+  };
+
+  const setNames = (
+    img: HTMLImageElement,
+    btn: HTMLButtonElement,
+    active: boolean,
+  ) => {
+    if (prefersReducedMotion) return;
+    img.style.viewTransitionName = active ? "card" : "";
+    btn.style.viewTransitionName = active ? "card-button" : "";
+  };
+
+  const openCard = (card: HTMLElement) => {
+    sourceCard = card;
+    const img = card.querySelector("img") as HTMLImageElement;
+    const btn = card.querySelector("button") as HTMLButtonElement;
+
+    // Clone the card and swap the button for a close button
+    const clone = card.cloneNode(true) as DocumentFragment;
+    const cloneImg = clone.querySelector("img") as HTMLImageElement;
+    const cloneBtn = clone.querySelector("button") as HTMLButtonElement;
+    cloneBtn.className = "close";
+    cloneBtn.setAttribute("aria-label", "Close");
+    cloneBtn.addEventListener("click", closeCard);
+
+    setNames(img, btn, true);
+
+    transition(() => {
+      card.setAttribute("aria-expanded", "true");
+
+      // Move the view transition names to the clone
+      setNames(img, btn, false);
+      setNames(cloneImg, cloneBtn, true);
+
+      dialog.append(clone);
+      dialog.showModal();
+      cloneBtn.focus();
+    });
+  };
+
+  const closeCard = () => {
+    const clone = dialog.querySelector(".card") as HTMLElement;
+    const cloneImg = clone.querySelector("img") as HTMLImageElement;
+    const cloneBtn = clone.querySelector("button") as HTMLButtonElement;
+    const img = sourceCard?.querySelector("img") as HTMLImageElement;
+    const btn = sourceCard?.querySelector("button") as HTMLButtonElement;
+
+    setNames(cloneImg, cloneBtn, true);
+
+    transition(() => {
+      setNames(cloneImg, cloneBtn, false);
+      setNames(img, btn, true);
+
+      sourceCard?.removeAttribute("aria-expanded");
+      clone.remove();
+      dialog.close();
+    }).finished.then(() => {
+      setNames(img, btn, false);
+    });
+  };
+
+  document.querySelector(".cards")?.addEventListener("click", (e) => {
+    const btn = (e.target as HTMLElement).closest(
+      ".card button",
+    ) as HTMLButtonElement;
+    if (btn && !btn.classList.contains("close")) {
+      openCard(btn.closest(".card") as HTMLElement);
+    }
+  });
+
+  // Intercept cancel (closedby="any") to run transition first
+  dialog.addEventListener("cancel", (e) => {
+    e.preventDefault();
+    closeCard();
+  });
+</script>

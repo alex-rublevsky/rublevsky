@@ -23,6 +23,10 @@ body {
   min-height: 100vh;
 }
 
+button {
+  all: unset;
+}
+
 ::selection {
   background: var(--foreground);
   color: var(--background);
@@ -69,7 +73,7 @@ html {
   /*overflow-x: hidden;*/
   background-color: var(--background);
   accent-color: var(--primary);
-  /*scrollbar-gutter: stable;*/
+  scrollbar-gutter: stable;
   &:has(dialog[open]) {
     overflow: hidden;
   }
