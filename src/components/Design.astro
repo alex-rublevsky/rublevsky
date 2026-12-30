@@ -17,15 +17,29 @@ const items = [
 <section class="cards">
   {items.map((item) => (
     <figure class="card">
-      <Image
-        src={BASE_IMAGE_URL + item.images[0]}
-        alt={item.description ?? ""}
-
-        width={1200}
-        height={1200}
-      />
+      <div class="preview">
+        {item.images.map((src, index) => (
+          <Image
+            src={BASE_IMAGE_URL + src}
+            alt={item.description ?? ""}
+            width={1200}
+            height={1200}
+            hidden={index !== 0}
+          />
+        ))}
+      </div>
       <button aria-label="Expand image">
         <Icon name="plus" title="Открыть" />
+        {item.images.length > 1 && (
+          <span class="hover-zones" aria-hidden="true">
+            {(item.images.length === 2
+              ? [1]
+              : item.images.map((_, i) => i)
+            ).map((index) => (
+              <span data-index={index} />
+            ))}
+          </span>
+        )}
       </button>
       <!-- TODO: animate in the caption on dialog reveal -->
       {item.description && <figcaption>{item.description}</figcaption>}
@@ -47,22 +61,32 @@ const items = [
 
   .card {
     display: grid;
-    will-change: transform;
+    /*will-change: transform;*/
     position: relative;
 
     &[aria-expanded="true"] {
       visibility: hidden;
     }
 
-    img {
+    .preview {
       grid-column: 1;
       grid-row: 1;
-      background: var(--background);
-      border-radius: 0.1rem;
+      position: relative;
+      display: grid;
+
+      img {
+        background: var(--background);
+        border-radius: 0.1rem;
+
+        &[hidden] {
+          display: none;
+        }
+      }
     }
 
     button {
       justify-self: end;
+      z-index: 1;
       grid-column: 1;
       grid-row: 1;
       width: 1.7rem;
@@ -81,6 +105,19 @@ const items = [
       transition:
         background-color 0.1s,
         rotate 0.6s;
+
+      .hover-zones {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: 1fr;
+
+        @media (hover: none) {
+          display: none;
+        }
+      }
 
       &::after {
         content: "";
@@ -169,12 +206,14 @@ const items = [
 
   const openCard = (card: HTMLElement) => {
     sourceCard = card;
-    const img = card.querySelector("img") as HTMLImageElement;
+    const img = card.querySelector("img:not([hidden])") as HTMLImageElement;
     const btn = card.querySelector("button") as HTMLButtonElement;
 
     // Clone the card and swap the button for a close button
     const clone = card.cloneNode(true) as DocumentFragment;
-    const cloneImg = clone.querySelector("img") as HTMLImageElement;
+    const cloneImg = clone.querySelector(
+      "img:not([hidden])",
+    ) as HTMLImageElement;
     const cloneBtn = clone.querySelector("button") as HTMLButtonElement;
     cloneBtn.className = "close";
     cloneBtn.setAttribute("aria-label", "Close");
@@ -197,9 +236,13 @@ const items = [
 
   const closeCard = () => {
     const clone = dialog.querySelector(".card") as HTMLElement;
-    const cloneImg = clone.querySelector("img") as HTMLImageElement;
+    const cloneImg = clone.querySelector(
+      "img:not([hidden])",
+    ) as HTMLImageElement;
     const cloneBtn = clone.querySelector("button") as HTMLButtonElement;
-    const img = sourceCard?.querySelector("img") as HTMLImageElement;
+    const img = sourceCard?.querySelector(
+      "img:not([hidden])",
+    ) as HTMLImageElement;
     const btn = sourceCard?.querySelector("button") as HTMLButtonElement;
 
     setNames(cloneImg, cloneBtn, true);
@@ -216,13 +259,57 @@ const items = [
     });
   };
 
-  document.querySelector(".cards")?.addEventListener("click", (e) => {
-    const btn = (e.target as HTMLElement).closest(
-      ".card button",
-    ) as HTMLButtonElement;
-    if (btn && !btn.classList.contains("close")) {
-      openCard(btn.closest(".card") as HTMLElement);
+  const showImage = (card: Element, index: number) => {
+    const images = card.querySelectorAll<HTMLImageElement>(".preview img");
+    const next = images[index];
+
+    if (!next || !next.hidden) return;
+
+    const current = Array.from(images).find((img) => !img.hidden);
+    if (current) current.hidden = true;
+
+    next.hidden = false;
+  };
+
+  const cards = document.querySelector(".cards") as HTMLElement;
+
+  cards?.addEventListener("pointerover", (event) => {
+    if (event.pointerType !== "mouse") return;
+
+    const zone = (event.target as Element).closest<HTMLElement>(
+      ".hover-zones span",
+    );
+
+    const card = zone?.closest(".card");
+
+    if (zone && card) {
+      showImage(card, Number(zone.dataset.index));
     }
+  });
+
+  cards?.addEventListener("pointerout", (event) => {
+    if (event.pointerType !== "mouse") return;
+
+    const card = (event.target as Element).closest(".card");
+    if (!card) return;
+
+    // Ignore movement between elements within the same card.
+    if (
+      event.relatedTarget instanceof Node &&
+      card.contains(event.relatedTarget)
+    ) {
+      return;
+    }
+
+    // Preserve the visible image during the opening transition.
+    if (card.getAttribute("aria-expanded") === "true") return;
+
+    showImage(card, 0);
+  });
+
+  cards?.addEventListener("click", (e) => {
+    const card = (e.target as Element).closest<HTMLElement>(".card");
+    if (card) openCard(card);
   });
 
   // Intercept cancel (closedby="any") to run transition first
