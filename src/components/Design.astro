@@ -77,9 +77,15 @@ const items = [
     }
   }
 
+  .cards > .card > figcaption {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+
   .card {
     display: grid;
-    /*will-change: transform;*/
     position: relative;
 
     &[aria-expanded="true"] {
