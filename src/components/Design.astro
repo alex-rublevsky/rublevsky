@@ -27,6 +27,20 @@ const items = [
             hidden={index !== 0}
           />
         ))}
+        {item.images.length > 1 && (
+          <span class="image-count" aria-hidden="true">
+            <span class="count-number">{item.images.length}</span>
+
+            <span class="count-dots">
+              {item.images.map((_, index) => (
+                <span
+                  class="image-dot"
+                  data-active={index === 0 ? "true" : "false"}
+                />
+              ))}
+            </span>
+          </span>
+        )}
       </div>
       <button aria-label="Expand image">
         <Icon name="plus" title="Открыть" />
@@ -71,8 +85,10 @@ const items = [
       grid-row: 1;
       position: relative;
       display: grid;
+      grid-template-areas: "stack";
 
       img {
+        grid-area: stack;
         background: var(--background);
         border-radius: 0.1rem;
 
@@ -80,9 +96,56 @@ const items = [
           display: none;
         }
       }
+
+      .image-count {
+        margin: 0.5rem;
+        grid-area: stack;
+        place-self: end;
+        justify-self: start;
+        min-width: 1.7rem;
+        height: 1.7rem;
+        padding-inline: 0.45rem;
+        display: grid;
+        place-items: center;
+        border-radius: 20rem;
+        background-color: alpha(from var(--background) / 70%);
+        color: var(--foreground);
+        pointer-events: none;
+
+        .count-dots {
+          display: none;
+          align-items: center;
+          gap: 0.3rem;
+
+          .image-dot {
+            width: 0.35rem;
+            height: 0.35rem;
+            border-radius: 50%;
+            background: currentColor;
+            opacity: 0.35;
+
+            &[data-active="true"] {
+              opacity: 1;
+              transform: scale(1.25);
+            }
+          }
+        }
+      }
     }
 
-    button {
+    @media (hover: hover) and (pointer: fine) {
+      &:hover .image-count:has(.count-dots) {
+        .count-number {
+          display: none;
+        }
+
+        .count-dots {
+          display: flex;
+        }
+      }
+    }
+
+    > button {
       justify-self: end;
       z-index: 1;
       grid-column: 1;
@@ -146,6 +209,12 @@ const items = [
     /*TODO: fix the card within the dialog getting a scrollbar on smaller height browser window*/
     max-width: min(30rem, (100% - 1rem));
     max-height: calc(100svh - 1rem);
+    /*TODO: when coming back from dialog the image count should be revealed back in place smoothly*/
+    .card > button::after,
+    .hover-zones,
+    .card .preview .image-count {
+      display: none;
+    }
 
     &::backdrop {
       background: alpha(from var(--background) / 50%);
@@ -204,15 +273,19 @@ const items = [
 
   const openCard = (card: HTMLElement) => {
     sourceCard = card;
-    const img = card.querySelector("img:not([hidden])") as HTMLImageElement;
-    const btn = card.querySelector("button") as HTMLButtonElement;
+    const img = card.querySelector(
+      ".preview img:not([hidden])",
+    ) as HTMLImageElement;
+    const btn = card.querySelector(":scope > button") as HTMLButtonElement;
 
     // Clone the card and swap the button for a close button
     const clone = card.cloneNode(true) as DocumentFragment;
     const cloneImg = clone.querySelector(
-      "img:not([hidden])",
+      ".preview img:not([hidden])",
     ) as HTMLImageElement;
-    const cloneBtn = clone.querySelector("button") as HTMLButtonElement;
+    const cloneBtn = clone.querySelector(
+      ":scope > button",
+    ) as HTMLButtonElement;
     cloneBtn.className = "close";
     cloneBtn.setAttribute("aria-label", "Close");
     cloneBtn.addEventListener("click", closeCard);
@@ -235,13 +308,21 @@ const items = [
   const closeCard = () => {
     const clone = dialog.querySelector(".card") as HTMLElement;
     const cloneImg = clone.querySelector(
-      "img:not([hidden])",
+      ".preview img:not([hidden])",
     ) as HTMLImageElement;
-    const cloneBtn = clone.querySelector("button") as HTMLButtonElement;
+    const cloneBtn = clone.querySelector(
+      ":scope > button",
+    ) as HTMLButtonElement;
+    const index = Array.from(clone.querySelectorAll(".preview img")).indexOf(
+      cloneImg,
+    );
+    if (sourceCard) showImage(sourceCard, index);
     const img = sourceCard?.querySelector(
-      "img:not([hidden])",
+      ".preview img:not([hidden])",
     ) as HTMLImageElement;
-    const btn = sourceCard?.querySelector("button") as HTMLButtonElement;
+    const btn = sourceCard?.querySelector(
+      ":scope > button",
+    ) as HTMLButtonElement;
 
     setNames(cloneImg, cloneBtn, true);
 
@@ -267,6 +348,10 @@ const items = [
     if (current) current.hidden = true;
 
     next.hidden = false;
+
+    card.querySelectorAll(".image-dot").forEach((dot, i) => {
+      dot.setAttribute("data-active", String(i === index));
+    });
   };
 
   const cards = document.querySelector(".cards") as HTMLElement;
