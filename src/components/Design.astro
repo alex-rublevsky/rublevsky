@@ -273,6 +273,8 @@ const items = [
 
   const openCard = (card: HTMLElement) => {
     sourceCard = card;
+    card.dataset.opening = "true";
+
     const img = card.querySelector(
       ".preview img:not([hidden])",
     ) as HTMLImageElement;
@@ -294,6 +296,7 @@ const items = [
 
     transition(() => {
       card.setAttribute("aria-expanded", "true");
+      delete card.dataset.opening;
 
       // Move the view transition names to the clone
       setNames(img, btn, false);
@@ -365,6 +368,8 @@ const items = [
 
     const card = zone?.closest(".card");
 
+    if (card?.hasAttribute("data-opening")) return;
+
     if (zone && card) {
       showImage(card, Number(zone.dataset.index));
     }
@@ -385,7 +390,11 @@ const items = [
     }
 
     // Preserve the visible image during the opening transition.
-    if (card.getAttribute("aria-expanded") === "true") return;
+    if (
+      card.hasAttribute("data-opening") ||
+      card.getAttribute("aria-expanded") === "true"
+    )
+      return;
 
     showImage(card, 0);
   });
