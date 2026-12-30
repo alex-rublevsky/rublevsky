@@ -211,10 +211,74 @@ const items = [
     border: none;
     background: none;
     margin: auto;
-    width: 100%;
-    /*TODO: fix the card within the dialog getting a scrollbar on smaller height browser window*/
-    max-width: min(30rem, (100% - 1rem));
-    max-height: calc(100svh - 1rem);
+    padding: 0;
+    width: min(35rem, 100%);
+    max-height: 100%;
+    max-width: 100%;
+    /*instead of inline padding*/
+    scrollbar-gutter: stable both-edges;
+
+    .card {
+      overflow-x: hidden;
+      max-height: 100%;
+      margin: auto;
+
+      figcaption {
+        margin-bottom: var(--space-sm);
+      }
+
+      @media (width < 600px) {
+        max-width: 100%;
+        figcaption {
+          padding-inline: var(--space-2xs);
+        }
+      }
+
+      .preview img {
+        width: auto;
+        max-width: 100%;
+        justify-self: center;
+        max-height: 75vh;
+        background: none;
+        object-fit: contain;
+      }
+
+      > button {
+        top: 0.5rem;
+        position: sticky;
+        border: 2px solid alpha(from var(--foreground) / 30%);
+        width: 2.1rem;
+        height: 2.1rem;
+        svg[data-icon="plus"] {
+          width: 0.9rem;
+          height: 0.9rem;
+        }
+        transition:
+          border-color 170ms ease,
+          background-color 70ms ease,
+          color 70ms ease,
+          scale 70ms ease;
+
+        &:hover {
+          border-color: var(--foreground);
+        }
+
+        &:active {
+          color: var(--background);
+          background-color: var(--foreground);
+          scale: 95%;
+        }
+
+        @media (width < 600px) {
+          width: 2.3rem;
+          height: 2.3rem;
+          svg[data-icon="plus"] {
+            width: 1rem;
+            height: 1rem;
+          }
+        }
+      }
+    }
 
     .image-previews {
       display: flex;
