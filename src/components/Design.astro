@@ -318,6 +318,16 @@ const items = [
       /*for the caption shadow*/
       padding-inline: 1.5rem;
 
+      --image-height: calc(100dvh - 2rem);
+
+      &:has(.image-previews:not([hidden])) {
+        --image-height: calc(100dvh - 10rem);
+      }
+
+      .card .main-image img {
+        max-height: var(--image-height);
+      }
+
       .card:has(.caption-wrapper) {
         grid-template-columns: minmax(0, max-content) clamp(30ch, 24vw, 40ch);
         gap: 0 var(--space-sm);
