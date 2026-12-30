@@ -97,6 +97,7 @@ const items = [
       padding: var(--space-3xs) var(--space-2xs);
       background: var(--background);
       color: var(--foreground-muted);
+      text-wrap: pretty;
     }
 
     &[aria-expanded="true"] {
@@ -254,12 +255,18 @@ const items = [
       margin: auto;
 
       .caption-wrapper {
-        contain: inline-size;
         color: var(--foreground);
         margin-bottom: var(--space-sm);
         padding: var(--space-xs);
         border-radius: 1rem;
         box-shadow: 0 1px 25px 0 rgba(0, 0, 0, 0.15);
+      }
+
+      @media (width < 800px) {
+        .caption-wrapper {
+          justify-self: center;
+          margin-inline: 1.5rem;
+        }
       }
 
       @media (width < 500px) {
