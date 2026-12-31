@@ -21,7 +21,9 @@ export const brandingItems: GalleryItem[] = [
       "design/branding/red-graffiti/red-graffiti-1.jpg",
       "design/branding/red-graffiti/red-graffiti-2.jpg",
     ],
-    description: `I've started with taking a photo of a tree bark transforming it into yin yang, Abalych has drawn a graffiti which I have also placed on some tree texture. After some photoshop manipulations, I have printed it with my own hands on a screen printing machine.`,
+    // description: `I've started with taking a photo of a tree bark transforming it into yin yang, Abalych has drawn a graffiti which I have also placed on some tree texture. After some photoshop manipulations, I have printed it with my own hands on a screen printing machine.`,
+    description:
+      "Сделал фото коры дерева + наложил тэг подружки + сделал трафоретную печать на толстовку",
     showDescription: true,
   },
   // {
@@ -70,9 +72,16 @@ export const brandingItems: GalleryItem[] = [
     images: [
       "design/branding/chrysalis/chrysalis-1.webp",
       "design/branding/chrysalis/chrysalis-2.webp",
+      // "design/branding/chrysalis/chrysalis-1.webp",
+      // "design/branding/chrysalis/chrysalis-2.webp",
+      // "design/branding/chrysalis/chrysalis-1.webp",
+      // "design/branding/chrysalis/chrysalis-2.webp",
+      // "design/branding/chrysalis/chrysalis-1.webp",
+      // "design/branding/chrysalis/chrysalis-2.webp",
     ],
-    description:
-      'While working as an intern at the Hamilton Public Library (center branch), I have successfully accomplished a task of creating branding identity for a city-wide event "Hamilton Reads" which had as its book "Chrysalis". I have created not only the posters which you can see here, but also an animation.',
+    // description:
+    //   'While working as an intern at the Hamilton Public Library (center branch), I have successfully accomplished a task of creating branding identity for a city-wide event "Hamilton Reads" which had as its book "Chrysalis". I have created not only the posters which you can see here, but also an animation.',
+    description: `Разработал бренд-айдентику для городского мероприятия "Гамильтон Читает" пока стажировался в центральной библиотеке города Гамильтон (Онтарио). Сутью мероприятия было совместное прочтение книги "Chrysalis". На фото — постер и закладки.`,
     logo: "logos/hpl.svg",
     showDescription: true,
   },
@@ -84,8 +93,9 @@ export const brandingItems: GalleryItem[] = [
       "design/branding/cayuga/cayuga-1.webp",
       "design/branding/cayuga/cayuga-2.webp",
     ],
-    description:
-      "As an assignment at Mohawk College I was given a task to create a logo for a printing company in Ontario called Cayuga",
+    // description:
+    //   "As an assignment at Mohawk College I was given a task to create a logo for a printing company in Ontario called Cayuga",
+    description: `Создал логотип для печатной компании "Cayuga" пока учился в колледже Mohawk. Компания называется в честь малого поселения в Онтарио (откуда родом её основатель), одним из ключевых символов которого является берёза — её я и взял за основу логотипа.`,
     logo: "logos/mohawk-icon.svg",
     showDescription: true,
   },

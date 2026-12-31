@@ -38,7 +38,7 @@ export const posters: GalleryItem[] = [
     ],
     description: {
       en: "Taylor Swift Life of a Showgirl album canvas",
-      ru: "Холст по альбому Taylor Swift Life of a Showgirl",
+      ru: `Холст по альбому Тейлор Свифт "Life of a Showgirl" сделанный в моё время работы в Urban Customz в Канаде`,
     },
     logo: "logos/urban-customz.webp",
     roundedLogo: true,
@@ -56,7 +56,7 @@ export const posters: GalleryItem[] = [
     ],
     description: {
       en: "KPOP demon slayer canvas",
-      ru: "Холст KPOP Demon Slayer",
+      ru: "Холст KPOP Demon Slayer сделанный в моё время работы в Urban Customz в Канаде",
     },
     logo: "logos/urban-customz.webp",
     roundedLogo: true,
@@ -73,7 +73,7 @@ export const posters: GalleryItem[] = [
     ],
     description: {
       en: "Charles Leclerc poster",
-      ru: "Постер с Шарлем Леклером",
+      ru: "Холст с Шарлем Леклером сделанный в моё время работы в Urban Customz в Канаде",
     },
     logo: "logos/urban-customz.webp",
     roundedLogo: true,
@@ -128,7 +128,7 @@ export const posters: GalleryItem[] = [
     images: ["design/posters/obesity.webp"],
     description: {
       en: "Gym poster",
-      ru: "Постер для спортзала",
+      ru: "Постер сделанный в моё время работы в Urban Customz в Канаде",
     },
     logo: "logos/urban-customz.webp",
     roundedLogo: true,
@@ -141,7 +141,7 @@ export const posters: GalleryItem[] = [
     images: ["design/posters/artlab.webp"],
     description: {
       en: "ArtLab poster",
-      ru: "Постер ArtLab",
+      ru: "Постер сделанный на обучении у Вадима Гранича",
     },
     hash: "LQIX1j$~xVNH~UoeoIaxo}NIIqs,",
     ratio: "2000/2500",
@@ -174,12 +174,13 @@ export const posters: GalleryItem[] = [
     images: ["design/posters/fencing.webp"],
     description: {
       en: "A poster made with InDesign and Photoshop",
-      ru: "Постер, сделанный в InDesign и Photoshop",
+      ru: "Постер сделанный на обучении у Вадима Гранича",
     },
     hash: "LHQHLz.nU]GaD4*Jxu8_u%NGWVk=",
     ratio: "4/5",
     showDescription: false,
   },
+  // TODO: добавить фото стикера вживую
   {
     id: "graffiti-bark-abalych",
     images: [
@@ -188,19 +189,20 @@ export const posters: GalleryItem[] = [
     ],
     description: {
       en: "Graffiti Bark Abalych sticker design",
-      ru: "Дизайн стикера Graffiti Bark Abalych",
+      ru: "Сфотал дерево + наложил тэг подружки = лютый стикер",
     },
     storeLink: "graffiti-bark-sticker-20",
     hash: "L5F;[=+Z4o?H~V0g9u~C00-p-:-o",
     ratio: "1/1",
     showDescription: true,
   },
+  // TODO: добавить фото стикера вживую
   {
     id: "graffiti-brak-abalych-green",
     images: ["design/posters/graffiti-bark-abalych-green.webp"],
     description: {
       en: "Green Graffiti Bark Abalych design",
-      ru: "Зелёный дизайн Graffiti Bark Abalych",
+      ru: "Сфотал дерево + наложил тэг подружки = лютый стикер",
     },
     hash: "LCDl}jDlVvR*nTSLR*s:_wSvXOn+",
     ratio: "1/1",
@@ -222,7 +224,7 @@ export const posters: GalleryItem[] = [
     images: ["design/posters/madness.webp"],
     description: {
       en: "Saturn devouring his son. InDesign and Photoshop.",
-      ru: "Сатурн, пожирающий своего сына. InDesign и Photoshop.",
+      ru: "Постер Сатурна, пожирающего своего сына",
     },
     hash: "LFKBRFWB~q%MIURjoft7_3xuD%IU",
     ratio: "1280/1600",
@@ -233,7 +235,7 @@ export const posters: GalleryItem[] = [
     images: ["design/posters/pelevin.webp"],
     description: {
       en: "One of my favourite authors",
-      ru: "Один из моих любимых авторов",
+      ru: "Постер сделанный на обучении у Вадима Гранича. Пелевин — один из моих любимых авторов",
     },
     hash: "LELgeKWCp_tR_Nj[njj[UGfjmlRj",
     ratio: "1237/1600",
@@ -244,7 +246,7 @@ export const posters: GalleryItem[] = [
     images: ["design/posters/skate-contest.webp"],
     description: {
       en: "Skate contest poster",
-      ru: "Постер для скейт-контеста",
+      ru: "Постер сделанный на обучении у Вадима Гранича",
     },
     hash: "L8D[@gxc0JJ{?dxXX8NYB_RPv=X8",
     ratio: "1/1",
