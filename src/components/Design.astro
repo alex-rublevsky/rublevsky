@@ -14,6 +14,9 @@ const items = [
 ].filter((item) => item.images.length > 0);
 ---
 
+<!-- Dialog + view transitions appraoch is inspired by:
+https://medienbaecker.com/articles/dialog-view-transitions#combining-them -->
+
 <section class="cards">
   {items.map((item) => (
     <figure class="card">
