@@ -57,8 +57,10 @@ https://medienbaecker.com/articles/dialog-view-transitions#combining-them -->
       </button>
       <!-- TODO: animate in the caption on dialog reveal -->
       {item.description && (
-        <div class="caption-wrapper">
-          <figcaption>{item.description}</figcaption>
+        <div class="caption-slot">
+          <div class="caption-wrapper">
+            <figcaption>{item.description}</figcaption>
+          </div>
         </div>
       )}
     </figure>
@@ -253,7 +255,7 @@ TODO:
     background: none;
     margin: auto;
     padding: 0;
-    width: min(35rem, 100%);
+    width: fit-content;
     max-height: 100%;
     max-width: 100%;
     overflow-y: auto;
@@ -262,18 +264,9 @@ TODO:
     /*instead of inline padding*/
     /*scrollbar-gutter: stable both-edges;*/
 
-    @media (width >= 500px) {
-      width: fit-content;
-      .card {
-        width: fit-content;
-        .main-image {
-          width: fit-content;
-        }
-      }
-    }
-
     .card {
       overflow: visible;
+      width: fit-content;
 
       margin: auto;
 
@@ -286,25 +279,28 @@ TODO:
       }
 
       @media (width < 800px) {
-        .caption-wrapper {
+        .caption-slot {
+          contain: inline-size;
+          padding-inline: 1.5rem;
+
+          .caption-wrapper {
+            width: fit-content;
+            max-width: 100%;
+            margin-inline: auto;
+          }
+        }
+      }
+
+      .main-image {
+        width: fit-content;
+        img {
+          width: auto;
+          max-width: 100%;
           justify-self: center;
-          margin-inline: 1.5rem;
+          max-height: 75vh;
+          background: none;
+          object-fit: contain;
         }
-      }
-
-      @media (width < 500px) {
-        .caption-wrapper {
-          padding-inline: var(--space-2xs);
-        }
-      }
-
-      .main-image img {
-        width: auto;
-        max-width: 100%;
-        justify-self: center;
-        max-height: 75vh;
-        background: none;
-        object-fit: contain;
       }
 
       > button {
@@ -358,13 +354,17 @@ TODO:
         max-height: var(--image-height);
       }
 
-      .card:has(.caption-wrapper) {
+      .card:has(.caption-slot) {
         grid-template-columns: minmax(0, max-content) clamp(32ch, 24vw, 40ch);
         gap: 0 var(--space-sm);
 
-        .caption-wrapper {
+        .caption-slot {
           grid-row: 1 / span 2;
+          grid-column: 2;
           align-self: center;
+        }
+
+        .caption-wrapper {
           margin: 0;
         }
       }
@@ -537,7 +537,7 @@ TODO:
       setNames(cloneImg, cloneBtn, true);
 
       fillPreviews(clone);
-      clone.insertBefore(previews, clone.querySelector(".caption-wrapper"));
+      clone.insertBefore(previews, clone.querySelector(".caption-slot"));
       dialog.append(clone);
       dialog.showModal();
       cloneBtn.focus();
