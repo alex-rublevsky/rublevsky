@@ -1,34 +1,95 @@
 ---
 import { BASE_IMAGE_URL } from "@/constants";
 import { posters } from "@/posterData";
+import { brandingItems } from "@/brandingData";
 import { Icon } from "astro-icon/components";
 import { Image } from "astro:assets";
+
+const items = [
+  ...posters.map((item) => ({
+    images: item.images,
+    description: item.description.ru,
+  })),
+  ...brandingItems,
+].filter((item) => item.images.length > 0);
 ---
 
-<section class="cards">
-  {posters.map((item) => (
-    <figure class="card">
-      <Image
-        src={BASE_IMAGE_URL + item.images[0]}
-        alt={item.description["ru"]}
+<!-- Dialog + view transitions appraoch is inspired by:
+https://medienbaecker.com/articles/dialog-view-transitions#combining-them -->
 
-        width={1200}
-        height={1200}
-      />
+<section class="cards">
+  {items.map((item) => (
+    <figure class="card">
+      <div class="main-image">
+        {item.images.map((src, index) => (
+          <Image
+            src={BASE_IMAGE_URL + src}
+            alt={item.description ?? ""}
+            width={1200}
+            height={1200}
+            hidden={index !== 0}
+          />
+        ))}
+        {item.images.length > 1 && (
+          <span class="image-count" aria-hidden="true">
+            <span class="count-number">{item.images.length}</span>
+
+            <span class="count-dots">
+              {item.images.map((_, index) => (
+                <span
+                  class="image-dot"
+                  data-active={index === 0 ? "true" : "false"}
+                />
+              ))}
+            </span>
+          </span>
+        )}
+      </div>
       <button aria-label="Expand image">
         <Icon name="plus" title="Открыть" />
+        {item.images.length > 1 && (
+          <span class="hover-zones" aria-hidden="true">
+            {item.images.map((_, index) => (
+              <span data-index={index} />
+            ))}
+          </span>
+        )}
       </button>
       <!-- TODO: animate in the caption on dialog reveal -->
-      <figcaption>{item.description["ru"]}</figcaption>
+      {item.description && (
+        <div class="caption-slot">
+          <div class="caption-wrapper">
+            <figcaption>{item.description}</figcaption>
+          </div>
+        </div>
+      )}
     </figure>
   ))}
 </section>
-<dialog closedby="any"></dialog>
+<dialog closedby="any" aria-label="Превью картинки">
+  <div
+    class="image-previews"
+    aria-label="Выберите картинку"
+    role="group"
+    hidden></div>
+</dialog>
 
+<!--
+TODO:
+- perhaps move the close button in the opened dialog state somewhere else Not to cover the content
+- add skeltons to main main image in gallery + dialog view and the previews
+  + set aspect ratios from data
+- fix backdrop being set abruptly on ios
+- fix (on ios) the dialog's caption becoming visible in an ugly thin column
+  view on the first frame of the dialog opening view transition — make preview row
+  + caption as view transitino groups and reveal them manually with a small delay?
+  + add stagger to e.g. previews?
+-->
 <style>
   section {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    align-items: start;
     gap: var(--space-md);
     @media (max-width: 600px) {
       grid-template-columns: 1fr 1fr;
@@ -36,24 +97,105 @@ import { Image } from "astro:assets";
     }
   }
 
+  .cards > .card {
+    & > button {
+      cursor: zoom-in;
+    }
+
+    .caption-wrapper > figcaption {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      overflow: hidden;
+    }
+  }
+
   .card {
     display: grid;
-    will-change: transform;
     position: relative;
+
+    .caption-wrapper {
+      margin-top: var(--space-3xs);
+      padding: var(--space-3xs) var(--space-2xs);
+      background: var(--background);
+      color: var(--foreground-muted);
+      text-wrap: pretty;
+    }
 
     &[aria-expanded="true"] {
       visibility: hidden;
     }
 
-    img {
+    .main-image {
       grid-column: 1;
       grid-row: 1;
-      background: var(--background);
-      border-radius: 0.1rem;
+      position: relative;
+      display: grid;
+      grid-template-areas: "stack";
+
+      img {
+        grid-area: stack;
+        background: var(--background);
+        border-radius: 0.1rem;
+
+        &[hidden] {
+          display: none;
+        }
+      }
+
+      .image-count {
+        margin: 0.5rem;
+        grid-area: stack;
+        place-self: end;
+        justify-self: start;
+        min-width: 1.7rem;
+        height: 1.7rem;
+        padding-inline: 0.45rem;
+        display: grid;
+        place-items: center;
+        border-radius: 20rem;
+        background-color: alpha(from var(--background) / 70%);
+        border: 1.5px solid alpha(from var(--foreground) / 25%);
+        backdrop-filter: blur(2px);
+        color: var(--foreground);
+        pointer-events: none;
+
+        .count-dots {
+          display: none;
+          align-items: center;
+          gap: 0.3rem;
+
+          .image-dot {
+            width: 0.35rem;
+            height: 0.35rem;
+            border-radius: 50%;
+            background: currentColor;
+            opacity: 0.35;
+
+            &[data-active="true"] {
+              opacity: 1;
+              transform: scale(1.25);
+            }
+          }
+        }
+      }
     }
 
-    button {
+    @media (hover: hover) and (pointer: fine) {
+      &:hover .image-count:has(.count-dots) {
+        .count-number {
+          display: none;
+        }
+
+        .count-dots {
+          display: flex;
+        }
+      }
+    }
+
+    > button {
       justify-self: end;
+      z-index: 1;
       grid-column: 1;
       grid-row: 1;
       width: 1.7rem;
@@ -72,6 +214,19 @@ import { Image } from "astro:assets";
       transition:
         background-color 0.1s,
         rotate 0.6s;
+
+      .hover-zones {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: 1fr;
+
+        @media (hover: none) {
+          display: none;
+        }
+      }
 
       &::after {
         content: "";
@@ -98,15 +253,166 @@ import { Image } from "astro:assets";
     border: none;
     background: none;
     margin: auto;
-    width: 100%;
-    /*TODO: fix the card within the dialog getting a scrollbar on smaller height browser window*/
-    max-width: min(30rem, (100% - 1rem));
-    max-height: calc(100svh - 1rem);
+    padding: 0;
+    width: fit-content;
+    max-height: 100%;
+    max-width: 100%;
+    overflow-y: auto;
+    overflow-x: clip;
+
+    /*instead of inline padding*/
+    /*scrollbar-gutter: stable both-edges;*/
+
+    .card {
+      overflow: visible;
+      width: fit-content;
+
+      margin: auto;
+
+      .caption-wrapper {
+        color: var(--foreground);
+        margin-bottom: var(--space-sm);
+        padding: var(--space-xs);
+        border-radius: 1rem;
+        box-shadow: 0 1px 25px 0 rgba(0, 0, 0, 0.15);
+      }
+
+      @media (width < 800px) {
+        .caption-slot {
+          contain: inline-size;
+          padding-inline: 1.5rem;
+
+          .caption-wrapper {
+            width: fit-content;
+            max-width: 100%;
+            margin-inline: auto;
+          }
+        }
+      }
+
+      .main-image {
+        width: fit-content;
+        img {
+          width: auto;
+          max-width: 100%;
+          justify-self: center;
+          max-height: 75vh;
+          background: none;
+          object-fit: contain;
+        }
+      }
+
+      > button {
+        top: 0.5rem;
+        position: sticky;
+        border: 2px solid alpha(from var(--foreground) / 30%);
+        width: 2.1rem;
+        height: 2.1rem;
+        svg[data-icon="plus"] {
+          width: 0.9rem;
+          height: 0.9rem;
+        }
+        transition:
+          border-color 170ms ease,
+          background-color 70ms ease,
+          color 70ms ease,
+          scale 70ms ease;
+
+        &:hover {
+          border-color: var(--foreground);
+        }
+
+        &:active {
+          color: var(--background);
+          background-color: var(--foreground);
+          scale: 95%;
+        }
+
+        @media (width < 600px) {
+          width: 2.3rem;
+          height: 2.3rem;
+          svg[data-icon="plus"] {
+            width: 1rem;
+            height: 1rem;
+          }
+        }
+      }
+    }
+
+    @media (width >= 800px) {
+      /*for the caption shadow*/
+      padding-inline: 1.5rem;
+
+      --image-height: calc(100dvh - 2rem);
+
+      &:has(.image-previews:not([hidden])) {
+        --image-height: calc(100dvh - 10rem);
+      }
+
+      .card .main-image img {
+        max-height: var(--image-height);
+      }
+
+      .card:has(.caption-slot) {
+        grid-template-columns: minmax(0, max-content) clamp(32ch, 24vw, 40ch);
+        gap: 0 var(--space-sm);
+
+        .caption-slot {
+          grid-row: 1 / span 2;
+          grid-column: 2;
+          align-self: center;
+        }
+
+        .caption-wrapper {
+          margin: 0;
+        }
+      }
+    }
+
+    .image-previews {
+      display: flex;
+      gap: var(--space-3xs);
+      margin-top: var(--space-3xs);
+      overflow-x: auto;
+      padding: 0.2rem;
+      scroll-behavior: smooth;
+      contain: inline-size;
+      &[hidden] {
+        display: none;
+      }
+
+      button {
+        flex: 0 0 4rem;
+        aspect-ratio: 1;
+        border: 2px solid transparent;
+        border-radius: 0.1rem;
+        overflow: hidden;
+
+        &[aria-pressed="true"] {
+          border-color: var(--foreground);
+        }
+
+        &:focus-visible {
+          outline: 2px solid var(--primary);
+          outline-offset: 1px;
+        }
+      }
+
+      img {
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+    /*TODO: when coming back from dialog the image count should be revealed back in place smoothly*/
+    .card > button::after,
+    .hover-zones,
+    .card .main-image .image-count {
+      display: none;
+    }
 
     &::backdrop {
       background: alpha(from var(--background) / 50%);
       backdrop-filter: blur(5px);
-      cursor: pointer;
     }
   }
 
@@ -134,14 +440,16 @@ import { Image } from "astro:assets";
 
 <script>
   const dialog = document.querySelector("dialog") as HTMLDialogElement;
+  const previews = dialog.querySelector<HTMLElement>(".image-previews")!;
   const prefersReducedMotion = matchMedia(
     "(prefers-reduced-motion: reduce)",
   ).matches;
   let sourceCard: HTMLElement | null = null;
+  let closing = false;
 
   // Fallback for browsers without View Transitions
   const transition = (callback: ViewTransitionUpdateCallback) => {
-    if (!document.startViewTransition) {
+    if (prefersReducedMotion || !document.startViewTransition) {
       callback();
       return { finished: Promise.resolve() };
     }
@@ -158,15 +466,61 @@ import { Image } from "astro:assets";
     btn.style.viewTransitionName = active ? "card-button" : "";
   };
 
+  const updatePreviews = (index: number) => {
+    previews.querySelectorAll("button").forEach((button, i) => {
+      button.setAttribute("aria-pressed", String(i === index));
+    });
+  };
+
+  const fillPreviews = (card: HTMLElement) => {
+    const images = card.querySelectorAll<HTMLImageElement>(".main-image img");
+    previews.replaceChildren();
+    previews.hidden = images.length < 2;
+    if (previews.hidden) return;
+
+    images.forEach((image, index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.setAttribute(
+        "aria-label",
+        `Показать картинку номер ${index + 1} из ${images.length}`,
+      );
+      const thumbnail = image.cloneNode(true) as HTMLImageElement;
+      thumbnail.hidden = false;
+      thumbnail.alt = "";
+      thumbnail.removeAttribute("style");
+      button.append(thumbnail);
+      button.addEventListener("click", () => {
+        const clone = dialog.querySelector<HTMLElement>(".card");
+        if (!clone || !sourceCard) return;
+        showImage(clone, index);
+        showImage(sourceCard, index);
+        updatePreviews(index);
+        button.scrollIntoView({ block: "nearest", inline: "center" });
+      });
+      previews.append(button);
+    });
+    updatePreviews(Array.from(images).findIndex((image) => !image.hidden));
+  };
+
   const openCard = (card: HTMLElement) => {
+    if (sourceCard) return;
     sourceCard = card;
-    const img = card.querySelector("img") as HTMLImageElement;
-    const btn = card.querySelector("button") as HTMLButtonElement;
+    card.dataset.opening = "true";
+
+    const img = card.querySelector(
+      ".main-image img:not([hidden])",
+    ) as HTMLImageElement;
+    const btn = card.querySelector(":scope > button") as HTMLButtonElement;
 
     // Clone the card and swap the button for a close button
-    const clone = card.cloneNode(true) as DocumentFragment;
-    const cloneImg = clone.querySelector("img") as HTMLImageElement;
-    const cloneBtn = clone.querySelector("button") as HTMLButtonElement;
+    const clone = card.cloneNode(true) as HTMLElement;
+    const cloneImg = clone.querySelector(
+      ".main-image img:not([hidden])",
+    ) as HTMLImageElement;
+    const cloneBtn = clone.querySelector(
+      ":scope > button",
+    ) as HTMLButtonElement;
     cloneBtn.className = "close";
     cloneBtn.setAttribute("aria-label", "Close");
     cloneBtn.addEventListener("click", closeCard);
@@ -175,11 +529,14 @@ import { Image } from "astro:assets";
 
     transition(() => {
       card.setAttribute("aria-expanded", "true");
+      delete card.dataset.opening;
 
       // Move the view transition names to the clone
       setNames(img, btn, false);
       setNames(cloneImg, cloneBtn, true);
 
+      fillPreviews(clone);
+      clone.insertBefore(previews, clone.querySelector(".caption-slot"));
       dialog.append(clone);
       dialog.showModal();
       cloneBtn.focus();
@@ -187,11 +544,25 @@ import { Image } from "astro:assets";
   };
 
   const closeCard = () => {
+    if (!sourceCard || !dialog.open || closing) return;
+    closing = true;
     const clone = dialog.querySelector(".card") as HTMLElement;
-    const cloneImg = clone.querySelector("img") as HTMLImageElement;
-    const cloneBtn = clone.querySelector("button") as HTMLButtonElement;
-    const img = sourceCard?.querySelector("img") as HTMLImageElement;
-    const btn = sourceCard?.querySelector("button") as HTMLButtonElement;
+    const cloneImg = clone.querySelector(
+      ".main-image img:not([hidden])",
+    ) as HTMLImageElement;
+    const cloneBtn = clone.querySelector(
+      ":scope > button",
+    ) as HTMLButtonElement;
+    const index = Array.from(clone.querySelectorAll(".main-image img")).indexOf(
+      cloneImg,
+    );
+    if (sourceCard) showImage(sourceCard, index);
+    const img = sourceCard?.querySelector(
+      ".main-image img:not([hidden])",
+    ) as HTMLImageElement;
+    const btn = sourceCard?.querySelector(
+      ":scope > button",
+    ) as HTMLButtonElement;
 
     setNames(cloneImg, cloneBtn, true);
 
@@ -200,25 +571,97 @@ import { Image } from "astro:assets";
       setNames(img, btn, true);
 
       sourceCard?.removeAttribute("aria-expanded");
+      dialog.append(previews);
       clone.remove();
       dialog.close();
+      previews.replaceChildren();
+      previews.hidden = true;
     }).finished.then(() => {
       setNames(img, btn, false);
+      sourceCard = null;
+      closing = false;
     });
   };
 
-  document.querySelector(".cards")?.addEventListener("click", (e) => {
-    const btn = (e.target as HTMLElement).closest(
-      ".card button",
-    ) as HTMLButtonElement;
-    if (btn && !btn.classList.contains("close")) {
-      openCard(btn.closest(".card") as HTMLElement);
+  const showImage = (card: Element, index: number) => {
+    const images = card.querySelectorAll<HTMLImageElement>(".main-image img");
+    const next = images[index];
+
+    if (!next || !next.hidden) return;
+
+    const current = Array.from(images).find((img) => !img.hidden);
+    if (current) current.hidden = true;
+
+    next.hidden = false;
+
+    card.querySelectorAll(".image-dot").forEach((dot, i) => {
+      dot.setAttribute("data-active", String(i === index));
+    });
+  };
+
+  const cards = document.querySelector(".cards") as HTMLElement;
+
+  cards?.addEventListener("pointerover", (event) => {
+    if (event.pointerType !== "mouse") return;
+
+    const zone = (event.target as Element).closest<HTMLElement>(
+      ".hover-zones span",
+    );
+
+    const card = zone?.closest(".card");
+
+    if (card?.hasAttribute("data-opening")) return;
+
+    if (zone && card) {
+      showImage(card, Number(zone.dataset.index));
     }
+  });
+
+  cards?.addEventListener("pointerout", (event) => {
+    if (event.pointerType !== "mouse") return;
+
+    const card = (event.target as Element).closest(".card");
+    if (!card) return;
+
+    // Ignore movement between elements within the same card.
+    if (
+      event.relatedTarget instanceof Node &&
+      card.contains(event.relatedTarget)
+    ) {
+      return;
+    }
+
+    // Preserve the visible image during the opening transition.
+    if (
+      card.hasAttribute("data-opening") ||
+      card.getAttribute("aria-expanded") === "true" ||
+      (closing && card === sourceCard)
+    )
+      return;
+
+    showImage(card, 0);
+  });
+
+  cards?.addEventListener("click", (e) => {
+    const card = (e.target as Element).closest<HTMLElement>(".card");
+    if (card) openCard(card);
   });
 
   // Intercept cancel (closedby="any") to run transition first
   dialog.addEventListener("cancel", (e) => {
     e.preventDefault();
+    closeCard();
+  });
+
+  dialog.addEventListener("click", (e) => {
+    if (
+      (e.target as Element).closest(
+        ".main-image, .image-previews, .caption-wrapper, .close",
+      )
+    ) {
+      return;
+    }
+
     closeCard();
   });
 </script>
