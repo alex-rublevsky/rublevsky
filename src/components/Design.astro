@@ -76,7 +76,6 @@ https://medienbaecker.com/articles/dialog-view-transitions#combining-them -->
 
 <!--
 TODO:
-- The image count element should have a border to be more distinct and a backdrop blur
 - perhaps move the close button in the opened dialog state somewhere else Not to cover the content
 - Clicking on a preview should scroll automatically to center it in the dialog view — copy from bfloor
 - add skeltons to main main image in gallery + dialog view and the previews
@@ -157,6 +156,8 @@ TODO:
         place-items: center;
         border-radius: 20rem;
         background-color: alpha(from var(--background) / 70%);
+        border: 1.5px solid alpha(from var(--foreground) / 25%);
+        backdrop-filter: blur(2px);
         color: var(--foreground);
         pointer-events: none;
 
