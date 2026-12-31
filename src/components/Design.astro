@@ -72,6 +72,19 @@ https://medienbaecker.com/articles/dialog-view-transitions#combining-them -->
     hidden></div>
 </dialog>
 
+<!--
+TODO:
+- The image count element should have a border to be more distinct and a backdrop blur
+- In the dialogue of you, I should be able to click anywhere except for the caption and the image and the previews to close it
+- perhaps move the close button in the opened dialog state somewhere else Not to cover the content
+- Clicking on a preview should scroll automatically to center it in the dialog view — copy from bfloor
+- add skeltons to main main image in gallery + dialog view and the previews
+- fix backdrop being set abruptly on ios
+- fix (on ios) the dialog's caption becoming visible in an ugly thin column
+  view on the first frame of the dialog opening view transition — make preview row
+  + caption as view transitino groups and reveal them manually with a small delay?
+  + add stagger to e.g. previews?
+-->
 <style>
   section {
     display: grid;
