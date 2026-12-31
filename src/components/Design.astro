@@ -79,6 +79,7 @@ TODO:
 - perhaps move the close button in the opened dialog state somewhere else Not to cover the content
 - Clicking on a preview should scroll automatically to center it in the dialog view — copy from bfloor
 - add skeltons to main main image in gallery + dialog view and the previews
+  + set aspect ratios from data
 - fix backdrop being set abruptly on ios
 - fix (on ios) the dialog's caption becoming visible in an ugly thin column
   view on the first frame of the dialog opening view transition — make preview row
@@ -88,7 +89,7 @@ TODO:
 <style>
   section {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
     align-items: start;
     gap: var(--space-md);
     @media (max-width: 600px) {
@@ -97,11 +98,17 @@ TODO:
     }
   }
 
-  .cards > .card > .caption-wrapper > figcaption {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    overflow: hidden;
+  .cards > .card {
+    & > button {
+      cursor: zoom-in;
+    }
+
+    .caption-wrapper > figcaption {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      overflow: hidden;
+    }
   }
 
   .card {
