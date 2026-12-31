@@ -5,11 +5,11 @@ import { Image } from "astro:assets";
 interface Props {
   name: string;
   description: string;
-  img: string;
+  media: string;
   href: string;
 }
 
-const { name, description, img, href } = Astro.props as Props;
+const { name, description, media, href } = Astro.props as Props;
 ---
 
 <article>
@@ -19,9 +19,10 @@ const { name, description, img, href } = Astro.props as Props;
     <Image
       width={1200}
       height={675}
-      src={BASE_IMAGE_URL + img}
+      src={BASE_IMAGE_URL + media}
       alt={`Превью проекта ${name}`}
       class="skeleton"
+      style={`view-transition-name: ${name};`}
       onload="this.classList.remove('skeleton')"
     />
   </a>

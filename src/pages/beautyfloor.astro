@@ -2,15 +2,12 @@
 import OtherProjects from "@/components/OtherProjects.astro";
 import Button from "@/components/Button.astro";
 import Layout from "@/layouts/Layout.astro";
+
+import { caseStudies } from "@/webData";
 import { Image } from "astro:assets";
 import { BASE_IMAGE_URL } from "@/constants";
-const project = {
-  name: "BeautyFloor",
-  description: "Магазин напольных покрытий с выручкой 1,000,000₽",
-  img: "web/bfloor.png",
-  href: "/beautyfloor/",
-  websiteUrl: "https://bfloor.ru",
-};
+
+const project = caseStudies.find((item) => item.href === "/beautyfloor/")!;
 ---
 
 <Layout>
@@ -21,9 +18,10 @@ const project = {
         <Image
           width={1200}
           height={675}
-          src={BASE_IMAGE_URL + project.img}
+          src={BASE_IMAGE_URL + project.media}
           alt={`Превью проекта ${project.name}`}
           class="skeleton"
+          style={`view-transition-name: ${project.name};`}
           onload="this.classList.remove('skeleton')"
         />
         <div>
@@ -72,7 +70,6 @@ const project = {
         <div>
           <p>Хотите сайт?</p>
           <Button>Вперёд</Button>
-          <Button variant="secondary">Вперёд</Button>
         </div>
       </div>
     </section>

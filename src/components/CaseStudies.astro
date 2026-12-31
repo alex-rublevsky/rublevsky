@@ -1,39 +1,11 @@
 ---
 import CaseStudy from "./CaseStudy.astro";
-
-const caseStudies = [
-  {
-    name: "BeautyFloor",
-    description: "Магазин напольных покрытий с выручкой 1,000,000₽",
-    img: "web/bfloor.png",
-    href: "/beautyfloor/",
-    websiteUrl: "https://bfloor.ru",
-  },
-  // {
-  //   name: "FemTech",
-  //   description: "Магазин напольных покрытий с выручкой 1,000,000₽",
-  //   img: "web/femtech.png",
-  //   href: "/femtech/",
-  //   websiteUrl: "https://www.femtechsearch.com/",
-  // },
-  {
-    name: "Venus Construction Group",
-    description: "Реновация домов и участков в Онтарио, Канаде",
-    img: "web/venus.png",
-    href: "/venus/",
-    websiteUrl: "https://www.venusconstructiongroup.ca/",
-  },
-];
+import { caseStudies } from "@/webData";
 ---
 
 <section>
   {caseStudies.map((item) => (
-    <CaseStudy
-      name={item.name}
-      description={item.description}
-      img={item.img}
-      href={item.href}
-    />
+    <CaseStudy {...item} />
   ))}
 </section>
 
