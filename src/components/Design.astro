@@ -77,7 +77,6 @@ https://medienbaecker.com/articles/dialog-view-transitions#combining-them -->
 <!--
 TODO:
 - The image count element should have a border to be more distinct and a backdrop blur
-- In the dialogue of you, I should be able to click anywhere except for the caption and the image and the previews to close it
 - perhaps move the close button in the opened dialog state somewhere else Not to cover the content
 - Clicking on a preview should scroll automatically to center it in the dialog view — copy from bfloor
 - add skeltons to main main image in gallery + dialog view and the previews
@@ -414,7 +413,6 @@ TODO:
     &::backdrop {
       background: alpha(from var(--background) / 50%);
       backdrop-filter: blur(5px);
-      cursor: pointer;
     }
   }
 
@@ -651,6 +649,18 @@ TODO:
   // Intercept cancel (closedby="any") to run transition first
   dialog.addEventListener("cancel", (e) => {
     e.preventDefault();
+    closeCard();
+  });
+
+  dialog.addEventListener("click", (e) => {
+    if (
+      (e.target as Element).closest(
+        ".main-image, .image-previews, .caption-wrapper, .close",
+      )
+    ) {
+      return;
+    }
+
     closeCard();
   });
 </script>
