@@ -77,7 +77,6 @@ https://medienbaecker.com/articles/dialog-view-transitions#combining-them -->
 <!--
 TODO:
 - perhaps move the close button in the opened dialog state somewhere else Not to cover the content
-- Clicking on a preview should scroll automatically to center it in the dialog view — copy from bfloor
 - add skeltons to main main image in gallery + dialog view and the previews
   + set aspect ratios from data
 - fix backdrop being set abruptly on ios
@@ -376,7 +375,7 @@ TODO:
       margin-top: var(--space-3xs);
       overflow-x: auto;
       padding: 0.2rem;
-
+      scroll-behavior: smooth;
       contain: inline-size;
       &[hidden] {
         display: none;
@@ -497,6 +496,7 @@ TODO:
         showImage(clone, index);
         showImage(sourceCard, index);
         updatePreviews(index);
+        button.scrollIntoView({ block: "nearest", inline: "center" });
       });
       previews.append(button);
     });
