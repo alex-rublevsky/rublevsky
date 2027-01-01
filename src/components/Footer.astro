@@ -11,10 +11,24 @@
     min-height: 100dvh;
     display: grid;
     place-items: center;
+
+    h2 {
+      margin-block: 3rem;
+
+      a {
+        font-size: inherit;
+      }
+    }
+
     & .corner-frame {
       --s: 60px; /* the size on the corner */
       --t: 2.5px; /* the thickness of the border */
       --g: 80px; /* the gap between the border and image */
+      @media (width < 600px) {
+        --s: 30px; /* the size on the corner */
+        --t: 2.5px; /* the thickness of the border */
+        --g: 20px; /* the gap between the border and image */
+      }
 
       padding: calc(var(--g) + var(--t));
       outline: var(--t) solid var(--foreground); /* the color here */
@@ -24,12 +38,12 @@
           calc(100% - var(--s)) calc(100% - var(--s)),
         conic-gradient(#000 0 0) content-box;
       transition: 0.3s cubic-bezier(0.19, 1, 0.22, 1);
-      &:hover {
-        outline-offset: calc(-0.2 * var(--g));
+
+      @media (hover: hover) and (width >= 600px) {
+        &:hover {
+          outline-offset: calc(-0.2 * var(--g));
+        }
       }
-    }
-    & a {
-      font-size: var(--text-lg);
     }
   }
 </style>

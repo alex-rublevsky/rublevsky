@@ -31,18 +31,19 @@ https://medienbaecker.com/articles/dialog-view-transitions#combining-them -->
           />
         ))}
         {item.images.length > 1 && (
-          <span class="image-count" aria-hidden="true">
-            <span class="count-number">{item.images.length}</span>
-
-            <span class="count-dots">
+          <>
+            <span class="image-count" aria-hidden="true">
+              {item.images.length}
+            </span>
+            <span class="image-indicators" aria-hidden="true">
               {item.images.map((_, index) => (
                 <span
-                  class="image-dot"
+                  class="image-indicator"
                   data-active={index === 0 ? "true" : "false"}
                 />
               ))}
             </span>
-          </span>
+          </>
         )}
       </div>
       <button aria-label="Expand image">
@@ -108,6 +109,18 @@ TODO:
       -webkit-line-clamp: 2;
       overflow: hidden;
     }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover .main-image {
+        .image-count {
+          display: none;
+        }
+
+        .image-indicators {
+          display: flex;
+        }
+      }
+    }
   }
 
   .card {
@@ -146,7 +159,7 @@ TODO:
       .image-count {
         margin: 0.5rem;
         grid-area: stack;
-        place-self: end;
+        align-self: end;
         justify-self: start;
         min-width: 1.7rem;
         height: 1.7rem;
@@ -159,36 +172,31 @@ TODO:
         backdrop-filter: blur(2px);
         color: var(--foreground);
         pointer-events: none;
-
-        .count-dots {
-          display: none;
-          align-items: center;
-          gap: 0.3rem;
-
-          .image-dot {
-            width: 0.35rem;
-            height: 0.35rem;
-            border-radius: 50%;
-            background: currentColor;
-            opacity: 0.35;
-
-            &[data-active="true"] {
-              opacity: 1;
-              transform: scale(1.25);
-            }
-          }
-        }
       }
-    }
 
-    @media (hover: hover) and (pointer: fine) {
-      &:hover .image-count:has(.count-dots) {
-        .count-number {
-          display: none;
-        }
+      .image-indicators {
+        grid-area: stack;
+        align-self: end;
+        display: none;
+        gap: var(--space-3xs);
+        margin: var(--space-3xs);
+        padding: var(--space-3xs);
+        border-radius: 1rem;
+        background: alpha(from var(--foreground) / 45%);
+        pointer-events: none;
 
-        .count-dots {
-          display: flex;
+        .image-indicator {
+          flex: 1 1 0;
+          min-width: 0;
+          height: 0.25rem;
+          border-radius: 1rem;
+          background: alpha(from var(--background) / 55%);
+          box-shadow: 0 1px 3px alpha(from var(--foreground) / 35%);
+          transition: background-color 70ms ease;
+
+          &[data-active="true"] {
+            background: var(--foreground);
+          }
         }
       }
     }
@@ -382,7 +390,7 @@ TODO:
       }
 
       button {
-        flex: 0 0 4rem;
+        flex: 0 0 clamp(4rem, 13vw, 5rem);
         aspect-ratio: 1;
         border: 2px solid transparent;
         border-radius: 0.1rem;
@@ -406,7 +414,8 @@ TODO:
     /*TODO: when coming back from dialog the image count should be revealed back in place smoothly*/
     .card > button::after,
     .hover-zones,
-    .card .main-image .image-count {
+    .card .main-image .image-count,
+    .card .main-image .image-indicators {
       display: none;
     }
 
@@ -594,8 +603,8 @@ TODO:
 
     next.hidden = false;
 
-    card.querySelectorAll(".image-dot").forEach((dot, i) => {
-      dot.setAttribute("data-active", String(i === index));
+    card.querySelectorAll(".image-indicator").forEach((indicator, i) => {
+      indicator.setAttribute("data-active", String(i === index));
     });
   };
 

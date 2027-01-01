@@ -28,9 +28,9 @@ const { project } = Astro.props as Props;
 
     & > div:first-of-type {
       display: grid;
-      gap: var(--space-md);
+      /*gap: var(--space-md);*/
       @media (width >= 1024px) {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: auto minmax(45ch, 1fr);
       }
     }
   }
