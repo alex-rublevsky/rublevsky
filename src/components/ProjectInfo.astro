@@ -47,7 +47,11 @@ const websiteLabel = new URL(project.websiteUrl).hostname.replace(/^www\./, "");
 </div>
 
 <style>
-  .info div:not(:last-child) {
-    margin-bottom: var(--space-md);
+  .info {
+    padding-inline: var(--space-md);
+
+    div:not(:last-child) {
+      margin-bottom: var(--space-md);
+    }
   }
 </style>
