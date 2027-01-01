@@ -156,6 +156,11 @@ a[href^="http"]::after {
   mask: url("@/icons/external.svg") center / contain no-repeat;
 }
 
+hr {
+  border-top: 1.5px solid var(--foreground);
+  margin-bottom: var(--space-2xs);
+}
+
 .skeleton {
   animation: skeleton-loading 1s linear infinite alternate;
   cursor: progress;

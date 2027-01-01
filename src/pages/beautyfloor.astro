@@ -15,9 +15,10 @@ const project = caseStudies.find((item) => item.href === "/beautyfloor/")!;
       <h2>BeautyFloor</h2>
       <div>
         <ProjectMedia {project} />
-        <div>
+        <div class="info">
           <div>
             <h3>Заметки</h3>
+            <hr />
             <ul>
               <li>
                 Произвёл реновацию сайта переписав его на фреймворке Astro
@@ -27,6 +28,7 @@ const project = caseStudies.find((item) => item.href === "/beautyfloor/")!;
           </div>
           <div>
             <h3>Стек:</h3>
+            <hr />
             <ul>
               <li>Astro JS</li>
               <li>Typescript</li>
@@ -37,31 +39,32 @@ const project = caseStudies.find((item) => item.href === "/beautyfloor/")!;
           </div>
           <div>
             <h3>Живая ссылка</h3>
+            <hr />
             <a href={project.websiteUrl}>bfloor.ru</a>
           </div>
           <div>
             <h3>Таймлайн</h3>
+            <hr />
             <p>Обновлялось в Январе 2027</p>
           </div>
         </div>
       </div>
+    </section>
+    <section>
       <div>
-        <div>
-          <p>Роман Галавура</p>
-          <p>Директор</p>
-        </div>
-        <blockquote>
-          <p>
-            "I’m very thoroughly impressed… you’ve understood the brand from a
-            perspective that sometimes feels like it’s like an internal
-            dialogue… I think it captured our minimalism but made it feel very
-            premium."
-          </p>
-        </blockquote>
-        <div>
-          <p>Хотите сайт?</p>
-          <Button>Вперёд</Button>
-        </div>
+        <p>Роман Галавура</p>
+        <p>Директор</p>
+      </div>
+      <blockquote>
+        <p>
+          "I’m very thoroughly impressed… you’ve understood the brand from a
+          perspective that sometimes feels like it’s like an internal dialogue…
+          I think it captured our minimalism but made it feel very premium."
+        </p>
+      </blockquote>
+      <div>
+        <p>Хотите сайт?</p>
+        <Button>Вперёд</Button>
       </div>
     </section>
     <OtherProjects />
@@ -69,7 +72,16 @@ const project = caseStudies.find((item) => item.href === "/beautyfloor/")!;
 </Layout>
 
 <style>
-  section {
+  section:first-of-type {
+    h3 {
+      font-size: var(--text-base);
+      color: var(--foreground-muted);
+      margin-bottom: var(--space-2xs);
+    }
+    .info div:not(:last-child) {
+      margin-bottom: var(--space-md);
+    }
+
     & > div:first-of-type {
       display: grid;
       gap: var(--space-md);
@@ -77,32 +89,32 @@ const project = caseStudies.find((item) => item.href === "/beautyfloor/")!;
         grid-template-columns: 1fr 1fr;
       }
     }
+  }
 
-    div:has(blockquote) {
-      margin-top: var(--space-2xl);
-      display: grid;
-      gap: var(--space-md);
+  section:has(blockquote) {
+    margin-top: var(--space-2xl);
+    display: grid;
+    gap: var(--space-md);
 
-      div {
-        &:first-child {
-          display: inline-flex;
-          gap: var(--space-md);
-        }
-        &:last-child {
-          display: flex;
-          flex-wrap: wrap;
-          justify-content: space-between;
-          gap: var(--space-sm);
-          p {
-            white-space: nowrap;
-          }
+    div {
+      &:first-child {
+        display: inline-flex;
+        gap: var(--space-md);
+      }
+      &:last-child {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: var(--space-sm);
+        p {
+          white-space: nowrap;
         }
       }
+    }
 
-      blockquote p {
-        font-size: var(--text-2xl);
-        line-height: 1.16;
-      }
+    blockquote p {
+      font-size: var(--text-2xl);
+      line-height: 1.16;
     }
   }
 </style>
