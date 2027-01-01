@@ -1,0 +1,37 @@
+---
+import ProjectMedia from "@/components/ProjectMedia.astro";
+import ProjectInfo from "@/components/ProjectInfo.astro";
+import { type CaseStudyData } from "@/webData";
+
+interface Props {
+  project: CaseStudyData;
+}
+
+const { project } = Astro.props as Props;
+---
+
+<section>
+  <h2>{project.name}</h2>
+  <div>
+    <ProjectMedia {project} />
+    <ProjectInfo {project} />
+  </div>
+</section>
+
+<style>
+  section {
+    h3 {
+      font-size: var(--text-base);
+      color: var(--foreground-muted);
+      margin-bottom: var(--space-2xs);
+    }
+
+    & > div:first-of-type {
+      display: grid;
+      gap: var(--space-md);
+      @media (width >= 1024px) {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  }
+</style>

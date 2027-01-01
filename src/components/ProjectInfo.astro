@@ -1,0 +1,53 @@
+---
+import { type CaseStudyData } from "@/webData";
+
+interface Props {
+  project: Pick<CaseStudyData, "notes" | "stack" | "websiteUrl" | "timeline">;
+}
+
+const { project } = Astro.props;
+const websiteLabel = new URL(project.websiteUrl).hostname.replace(/^www\./, "");
+---
+
+<div class="info">
+  {project.notes?.length ? (
+    <div>
+      <h3>Заметки</h3>
+      <hr />
+      <ul>
+        {project.notes.map((note) => (
+          <li>{note}</li>
+        ))}
+      </ul>
+    </div>
+  ) : null}
+  {project.stack?.length ? (
+    <div>
+      <h3>Стек:</h3>
+      <hr />
+      <ul>
+        {project.stack.map((technology) => (
+          <li>{technology}</li>
+        ))}
+      </ul>
+    </div>
+  ) : null}
+  <div>
+    <h3>Живая ссылка</h3>
+    <hr />
+    <a href={project.websiteUrl}>{websiteLabel}</a>
+  </div>
+  {project.timeline && (
+    <div>
+      <h3>Таймлайн</h3>
+      <hr />
+      <p>{project.timeline}</p>
+    </div>
+  )}
+</div>
+
+<style>
+  .info div:not(:last-child) {
+    margin-bottom: var(--space-md);
+  }
+</style>

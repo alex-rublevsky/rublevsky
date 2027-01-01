@@ -1,23 +1,15 @@
 ---
 import Layout from "@/layouts/Layout.astro";
+import OtherProjects from "@/components/OtherProjects.astro";
+import { caseStudies } from "@/webData";
+import ProjectHero from "@/components/ProjectHero.astro";
+
+const project = caseStudies.find((item) => item.href === "/venus/")!;
 ---
 
 <Layout>
   <main>
-    <section>
-      <h2>Venus</h2>
-      <ul>
-        <li>Занимался дизайном и разработкой сайта</li>
-        <li>Производил обработку контента в фотошопе</li>
-      </ul>
-      <div>
-        <h3>Стек:</h3>
-        <ul>
-          <li>Astro JS</li>
-          <li>Typescript</li>
-          <li>Cloudflare Pages</li>
-        </ul>
-      </div>
-    </section>
+    <ProjectHero project={project} />
+    <OtherProjects />
   </main>
 </Layout>

@@ -141,6 +141,23 @@ blockquote {
 }
 
 p {
+  text-wrap: pretty;
+  margin-bottom: var(--space-2xs);
+}
+
+a[href^="http"]::after {
+  content: "";
+  vertical-align: top;
+  display: inline-block;
+  width: 1.3em;
+  height: 1.3em;
+  margin-left: 0.1em;
+  background-color: currentColor;
+  mask: url("@/icons/external.svg") center / contain no-repeat;
+}
+
+hr {
+  border-top: 1.5px solid var(--foreground);
   margin-bottom: var(--space-2xs);
 }
 
