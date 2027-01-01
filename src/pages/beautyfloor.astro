@@ -4,52 +4,15 @@ import Button from "@/components/Button.astro";
 import Layout from "@/layouts/Layout.astro";
 
 import { caseStudies } from "@/webData";
-import ProjectMedia from "@/components/ProjectMedia.astro";
+import ProjectHero from "@/components/ProjectHero.astro";
 
 const project = caseStudies.find((item) => item.href === "/beautyfloor/")!;
 ---
 
 <Layout>
   <main>
-    <section>
-      <h2>BeautyFloor</h2>
-      <div>
-        <ProjectMedia {project} />
-        <div class="info">
-          <div>
-            <h3>Заметки</h3>
-            <hr />
-            <ul>
-              <li>
-                Произвёл реновацию сайта переписав его на фреймворке Astro
-              </li>
-              <li>Съёмка, дизайн и написание контента</li>
-            </ul>
-          </div>
-          <div>
-            <h3>Стек:</h3>
-            <hr />
-            <ul>
-              <li>Astro JS</li>
-              <li>Typescript</li>
-              <li>Timeweb Cloud</li>
-              <li>Drizzle</li>
-              <li>Turso</li>
-            </ul>
-          </div>
-          <div>
-            <h3>Живая ссылка</h3>
-            <hr />
-            <a href={project.websiteUrl}>bfloor.ru</a>
-          </div>
-          <div>
-            <h3>Таймлайн</h3>
-            <hr />
-            <p>Обновлялось в Январе 2027</p>
-          </div>
-        </div>
-      </div>
-    </section>
+    <ProjectHero project={project} />
+
     <section>
       <div>
         <p>Роман Галавура</p>
@@ -67,30 +30,12 @@ const project = caseStudies.find((item) => item.href === "/beautyfloor/")!;
         <Button>Вперёд</Button>
       </div>
     </section>
+
     <OtherProjects />
   </main>
 </Layout>
 
 <style>
-  section:first-of-type {
-    h3 {
-      font-size: var(--text-base);
-      color: var(--foreground-muted);
-      margin-bottom: var(--space-2xs);
-    }
-    .info div:not(:last-child) {
-      margin-bottom: var(--space-md);
-    }
-
-    & > div:first-of-type {
-      display: grid;
-      gap: var(--space-md);
-      @media (width >= 1024px) {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-  }
-
   section:has(blockquote) {
     margin-top: var(--space-2xl);
     display: grid;

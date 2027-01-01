@@ -2,41 +2,14 @@
 import Layout from "@/layouts/Layout.astro";
 import OtherProjects from "@/components/OtherProjects.astro";
 import { caseStudies } from "@/webData";
-import ProjectMedia from "@/components/ProjectMedia.astro";
+import ProjectHero from "@/components/ProjectHero.astro";
 
 const project = caseStudies.find((item) => item.href === "/venus/")!;
 ---
 
 <Layout>
   <main>
-    <section>
-      <h2>{project.name}</h2>
-      <div class="project">
-        <ProjectMedia {project} />
-        <div>
-          <ul>
-            <li>Занимался дизайном и разработкой сайта</li>
-            <li>Производил обработку контента в фотошопе</li>
-          </ul>
-          <h3>Стек:</h3>
-          <ul>
-            <li>Astro JS</li>
-            <li>Typescript</li>
-            <li>Cloudflare Pages</li>
-          </ul>
-        </div>
-      </div>
-    </section>
+    <ProjectHero project={project} />
     <OtherProjects />
   </main>
 </Layout>
-
-<style>
-  .project {
-    display: grid;
-    gap: var(--space-md);
-    @media (width >= 1024px) {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
-</style>
