@@ -2,8 +2,7 @@
 import Layout from "@/layouts/Layout.astro";
 import OtherProjects from "@/components/OtherProjects.astro";
 import { caseStudies } from "@/webData";
-import { Image } from "astro:assets";
-import { BASE_IMAGE_URL } from "@/constants";
+import ProjectMedia from "@/components/ProjectMedia.astro";
 
 const project = caseStudies.find((item) => item.href === "/venus/")!;
 ---
@@ -13,14 +12,7 @@ const project = caseStudies.find((item) => item.href === "/venus/")!;
     <section>
       <h2>{project.name}</h2>
       <div class="project">
-        <Image
-          width={1200}
-          height={675}
-          src={BASE_IMAGE_URL + project.img}
-          alt={`Превью проекта ${project.name}`}
-          class="skeleton"
-          onload="this.classList.remove('skeleton')"
-        />
+        <ProjectMedia {project} />
         <div>
           <ul>
             <li>Занимался дизайном и разработкой сайта</li>

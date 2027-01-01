@@ -2,9 +2,12 @@ export interface CaseStudyData {
   name: string;
   description: string;
   media: string;
+  mediaDimensions?: { width: number; height: number };
   href: string;
   websiteUrl: string;
 }
+
+export const DEFAULT_MEDIA_DIMENSIONS = { width: 1200, height: 675 };
 
 export const caseStudies: CaseStudyData[] = [
   {
@@ -17,7 +20,8 @@ export const caseStudies: CaseStudyData[] = [
   {
     name: "Venus Construction Group",
     description: "Реновация домов и участков в Онтарио, Канаде",
-    media: "web/venus.png",
+    media: "web/venus.mp4",
+    mediaDimensions: { width: 1075, height: 720 },
     href: "/venus/",
     websiteUrl: "https://www.venusconstructiongroup.ca/",
   },

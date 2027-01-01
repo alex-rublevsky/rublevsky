@@ -1,0 +1,49 @@
+---
+import { Image } from "astro:assets";
+import { BASE_IMAGE_URL } from "@/constants";
+import { DEFAULT_MEDIA_DIMENSIONS, type CaseStudyData } from "@/webData";
+
+interface Props {
+  project: Pick<CaseStudyData, "name" | "media" | "href" | "mediaDimensions">;
+}
+
+const { project } = Astro.props;
+const src = BASE_IMAGE_URL + project.media;
+const isVideo = /\.(mp4|webm|ogv)(?:[?#]|$)/i.test(project.media);
+const { width, height } = project.mediaDimensions ?? DEFAULT_MEDIA_DIMENSIONS;
+const transition = `project-${project.href.replace(/[^a-z0-9-]/gi, "")}`;
+const style = `aspect-ratio: ${width} / ${height}; view-transition-name: ${transition};`;
+---
+
+{isVideo ? (
+  <video
+    src={src}
+    {width}
+    {height}
+    class="project-media"
+    {style}
+    data-project-video={transition}
+    aria-label={`Превью проекта ${project.name}`}
+    autoplay
+    muted
+    loop
+    playsinline
+    preload="metadata"
+  />
+) : (
+  <Image
+    {width}
+    {height}
+    src={src}
+    alt={`Превью проекта ${project.name}`}
+    class="project-media skeleton"
+    {style}
+    onload="this.classList.remove('skeleton')"
+  />
+)}
+
+<style>
+  video {
+    object-fit: contain;
+  }
+</style>

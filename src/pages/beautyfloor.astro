@@ -4,8 +4,7 @@ import Button from "@/components/Button.astro";
 import Layout from "@/layouts/Layout.astro";
 
 import { caseStudies } from "@/webData";
-import { Image } from "astro:assets";
-import { BASE_IMAGE_URL } from "@/constants";
+import ProjectMedia from "@/components/ProjectMedia.astro";
 
 const project = caseStudies.find((item) => item.href === "/beautyfloor/")!;
 ---
@@ -15,15 +14,7 @@ const project = caseStudies.find((item) => item.href === "/beautyfloor/")!;
     <section>
       <h2>BeautyFloor</h2>
       <div>
-        <Image
-          width={1200}
-          height={675}
-          src={BASE_IMAGE_URL + project.media}
-          alt={`Превью проекта ${project.name}`}
-          class="skeleton"
-          style={`view-transition-name: ${project.name};`}
-          onload="this.classList.remove('skeleton')"
-        />
+        <ProjectMedia {project} />
         <div>
           <div>
             <h3>Заметки</h3>

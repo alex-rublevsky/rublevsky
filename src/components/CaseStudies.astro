@@ -1,9 +1,18 @@
 ---
 import CaseStudy from "./CaseStudy.astro";
-import { caseStudies } from "@/webData";
+import { caseStudies, DEFAULT_MEDIA_DIMENSIONS } from "@/webData";
+
+// Column widths follow each preview's aspect ratio, giving them equal heights.
+// TODO: update when more case studies are added
+const columns = caseStudies
+  .map(({ mediaDimensions }) => {
+    const { width, height } = mediaDimensions ?? DEFAULT_MEDIA_DIMENSIONS;
+    return `minmax(0, ${width / height}fr)`;
+  })
+  .join(" ");
 ---
 
-<section>
+<section style={`--columns: ${columns}`}>
   {caseStudies.map((item) => (
     <CaseStudy {...item} />
   ))}
@@ -12,7 +21,11 @@ import { caseStudies } from "@/webData";
 <style>
   section {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space-3xs);
+    grid-template-columns: var(--columns);
+    gap: var(--space-md);
+
+    @media (width < 600px) {
+      grid-template-columns: 1fr;
+    }
   }
 </style>
