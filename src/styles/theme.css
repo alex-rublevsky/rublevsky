@@ -141,6 +141,7 @@ blockquote {
 }
 
 p {
+  text-wrap: pretty;
   margin-bottom: var(--space-2xs);
 }
 
